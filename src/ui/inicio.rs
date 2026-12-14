@@ -7,7 +7,7 @@ use super::widgets;
 use super::{App, Tab};
 use crate::config;
 use crate::i18n::{self, Key};
-use crate::journal::{BatchSummary, format_stamp};
+use crate::journal::format_stamp;
 
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let palette = theme::palette(ui, &app.settings);
@@ -27,11 +27,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.add_space(14.0);
             }
             stats(app, ui, &palette);
-            ui.add_space(14.0);
+            widgets::divider(ui, &palette);
             banner(app, ui, &palette);
-            ui.add_space(14.0);
+            widgets::divider(ui, &palette);
             recent(app, ui, &palette);
-            ui.add_space(14.0);
+            widgets::divider(ui, &palette);
             chart(app, ui, &palette);
             ui.add_space(6.0);
         });
@@ -128,7 +128,9 @@ fn header(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
                 app.scan();
             }
             super::duplicados::open_from_summary(app, ui, palette);
-            if widgets::accent_button(ui, palette, i18n::t(app.lang, Key::AddFolder)).clicked() {
+            // Secundaria: la accion destacada con pendientes es Vista previa
+            // (en la franja de revision), no anadir carpetas.
+            if widgets::ghost_button(ui, palette, i18n::t(app.lang, Key::AddFolder)).clicked() {
                 app.pick_folder();
             }
         });
@@ -195,19 +197,22 @@ fn stats(app: &App, ui: &mut egui::Ui, palette: &Palette) {
         .map(|batch| format_stamp(&batch.at))
         .unwrap_or_else(|| "—".to_string());
 
+    // Secciones abiertas: dos datos de decision sin necesidad de tarjetas.
     ui.columns(2, |columns| {
-        widgets::card(&mut columns[0], palette, |ui| {
-            widgets::stat(
-                ui,
-                palette,
-                i18n::t(app.lang, Key::PendingReview),
-                &i18n::files_label(app.lang, pending),
-                "",
-            );
-        });
-        widgets::card(&mut columns[1], palette, |ui| {
-            widgets::stat(ui, palette, i18n::t(app.lang, Key::LastOrganize), &last, "");
-        });
+        widgets::stat(
+            &mut columns[0],
+            palette,
+            i18n::t(app.lang, Key::PendingReview),
+            &i18n::files_label(app.lang, pending),
+            "",
+        );
+        widgets::stat(
+            &mut columns[1],
+            palette,
+            i18n::t(app.lang, Key::LastOrganize),
+            &last,
+            "",
+        );
     });
 }
 
@@ -277,67 +282,62 @@ fn banner(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
 }
 
 fn recent(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
-    let batches: Vec<BatchSummary> = app.history.iter().take(5).cloned().collect();
+    // Seccion abierta sin tarjeta; se iteran referencias en vez de clonar
+    // los lotes en cada frame.
+    widgets::section_label(ui, palette, i18n::t(app.lang, Key::RecentActivity));
+    ui.add_space(6.0);
+    if app.history.is_empty() {
+        widgets::small_muted(ui, palette, i18n::t(app.lang, Key::HistoryEmpty));
+        return;
+    }
 
-    widgets::card_titled(ui, palette, i18n::t(app.lang, Key::RecentActivity), |ui| {
-        if batches.is_empty() {
-            widgets::small_muted(ui, palette, i18n::t(app.lang, Key::HistoryEmpty));
-            return;
-        }
+    egui::Grid::new("actividad-reciente")
+        .num_columns(3)
+        .spacing([16.0, 8.0])
+        .striped(true)
+        .show(ui, |ui| {
+            for key in [Key::ColTime, Key::ColFiles, Key::ColDestination] {
+                widgets::section_label(ui, palette, i18n::t(app.lang, key));
+            }
+            ui.end_row();
 
-        egui::Grid::new("actividad-reciente")
-            .num_columns(3)
-            .spacing([16.0, 8.0])
-            .striped(true)
-            .show(ui, |ui| {
-                for key in [Key::ColTime, Key::ColFiles, Key::ColDestination] {
-                    widgets::section_label(ui, palette, i18n::t(app.lang, key));
-                }
-                ui.end_row();
-
-                for batch in &batches {
-                    ui.label(
-                        RichText::new(format_stamp(&batch.at))
-                            .size(13.0)
-                            .color(palette.text),
-                    );
-                    ui.label(
-                        RichText::new(i18n::files_label(app.lang, batch.files))
+            for batch in app.history.iter().take(5) {
+                ui.label(
+                    RichText::new(format_stamp(&batch.at))
+                        .size(13.0)
+                        .color(palette.text),
+                );
+                ui.label(
+                    RichText::new(i18n::files_label(app.lang, batch.files))
+                        .size(13.0)
+                        .color(palette.muted),
+                );
+                ui.horizontal(|ui| {
+                    // Una linea por fila: conteo si hay muchos destinos y
+                    // el detalle completo al pasar el raton si se recorta.
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(i18n::destinations_summary(
+                                app.lang,
+                                &batch.destinations,
+                            ))
                             .size(13.0)
                             .color(palette.muted),
+                        )
+                        .truncate(),
                     );
-                    ui.horizontal(|ui| {
-                        // Una linea por fila: conteo si hay muchos destinos y
-                        // el detalle completo al pasar el raton si se recorta.
-                        ui.add(
-                            egui::Label::new(
-                                RichText::new(i18n::destinations_summary(
-                                    app.lang,
-                                    &batch.destinations,
-                                ))
-                                .size(13.0)
-                                .color(palette.muted),
-                            )
-                            .truncate(),
-                        );
-                        if batch.undone {
-                            widgets::pill(
-                                ui,
-                                palette,
-                                i18n::t(app.lang, Key::Undone),
-                                palette.muted,
-                            );
-                        }
-                    });
-                    ui.end_row();
-                }
-            });
+                    if batch.undone {
+                        widgets::pill(ui, palette, i18n::t(app.lang, Key::Undone), palette.muted);
+                    }
+                });
+                ui.end_row();
+            }
+        });
 
-        ui.add_space(6.0);
-        if widgets::link_button(ui, palette, i18n::t(app.lang, Key::SeeAll)).clicked() {
-            app.tab = Tab::Historial;
-        }
-    });
+    ui.add_space(6.0);
+    if widgets::link_button(ui, palette, i18n::t(app.lang, Key::SeeAll)).clicked() {
+        app.tab = Tab::Historial;
+    }
 }
 
 fn chart(app: &App, ui: &mut egui::Ui, palette: &Palette) {
@@ -348,21 +348,22 @@ fn chart(app: &App, ui: &mut egui::Ui, palette: &Palette) {
         .map(|(name, count)| (name.clone(), *count as usize))
         .collect();
 
-    widgets::card_titled(ui, palette, i18n::t(app.lang, Key::CategoryStats), |ui| {
-        let color_of = |name: &str| {
-            app.settings
-                .category_color(name)
-                .and_then(|hex| config::normalize_color(&hex))
-                .map(|hex| theme::hex(&hex, palette.accent))
-                .unwrap_or(palette.accent)
-        };
-        widgets::bar_chart(
-            ui,
-            palette,
-            &data,
-            6,
-            i18n::t(app.lang, Key::NoData),
-            color_of,
-        );
-    });
+    // Seccion abierta sin tarjeta, como Actividad reciente.
+    widgets::section_label(ui, palette, i18n::t(app.lang, Key::CategoryStats));
+    ui.add_space(6.0);
+    let color_of = |name: &str| {
+        app.settings
+            .category_color(name)
+            .and_then(|hex| config::normalize_color(&hex))
+            .map(|hex| theme::hex(&hex, palette.accent))
+            .unwrap_or(palette.accent)
+    };
+    widgets::bar_chart(
+        ui,
+        palette,
+        &data,
+        6,
+        i18n::t(app.lang, Key::NoData),
+        color_of,
+    );
 }

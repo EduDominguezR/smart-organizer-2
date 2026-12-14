@@ -344,6 +344,9 @@ pub struct App {
     pub tab: Tab,
     pub section: SettingsSection,
     pub plan: Option<Plan>,
+    /// Lote ya revisado en Vista previa: hasta verlo, «Organizar ahora» no es
+    /// la accion destacada en la barra superior.
+    pub reviewed_batch: String,
     pub scanning: bool,
     pub organizing: bool,
     pub history: Vec<BatchSummary>,
@@ -446,6 +449,7 @@ impl App {
             tab: Tab::Inicio,
             section: SettingsSection::General,
             plan: None,
+            reviewed_batch: String::new(),
             scanning: false,
             organizing: false,
             history: Vec::new(),
@@ -1031,10 +1035,10 @@ impl App {
         });
     }
 
-    pub fn ask_undo_batch(&mut self, batch: &BatchSummary) {
+    pub fn ask_undo_batch(&mut self, batch_id: &str, files: usize) {
         self.confirm = Some(Confirm::Undo {
-            batch: Some(batch.id.clone()),
-            files: batch.files,
+            batch: Some(batch_id.to_string()),
+            files,
         });
     }
 
@@ -1759,24 +1763,22 @@ impl App {
             })
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(
-                        RichText::new(i18n::t(self.lang, Key::AppName))
-                            .size(15.0)
-                            .strong()
-                            .color(palette.text),
-                    );
-                    ui.label(
-                        RichText::new(format!("v{}", env!("CARGO_PKG_VERSION")))
-                            .size(13.0)
-                            .color(palette.muted),
-                    );
-
-                    ui.add_space(16.0);
+                    // Sin repetir nombre ni version (ya estan en la barra del
+                    // sistema): a la izquierda, el contexto (carpeta activa).
+                    let compact = ui.available_width() < 620.0;
+                    if !compact && let Some(root) = self.settings.roots.first() {
+                        let name = folder_name(&root.path);
+                        widgets::folder_chip(ui, &palette, &name);
+                    }
 
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        let compact = ui.available_width() < 620.0;
                         let organize_enabled = !self.organizing
                             && self.plan.as_ref().is_some_and(|plan| !plan.is_empty());
+                        // Destacado solo tras revisar en Vista previa; antes,
+                        // discreto pero accionable.
+                        let reviewed = self.plan.as_ref().is_some_and(|plan| {
+                            !plan.batch.is_empty() && plan.batch == self.reviewed_batch
+                        });
                         let undo_enabled = self
                             .history
                             .iter()
@@ -1807,7 +1809,7 @@ impl App {
                             {
                                 self.ask_undo_last();
                             }
-                        } else {
+                        } else if reviewed {
                             let organize = widgets::accent_button_enabled(
                                 ui,
                                 &palette,
@@ -1823,7 +1825,33 @@ impl App {
                                     Key::OrganizeDisabledHint,
                                 ));
                             }
+                        } else {
+                            let organize = if organize_enabled {
+                                widgets::ghost_button(
+                                    ui,
+                                    &palette,
+                                    i18n::t(self.lang, Key::OrganizeNow),
+                                )
+                            } else {
+                                widgets::accent_button_enabled(
+                                    ui,
+                                    &palette,
+                                    i18n::t(self.lang, Key::OrganizeNow),
+                                    false,
+                                )
+                            };
+                            if organize.clicked() && organize_enabled {
+                                self.ask_organize();
+                            }
+                            if !organize_enabled {
+                                organize.on_disabled_hover_text(i18n::t(
+                                    self.lang,
+                                    Key::OrganizeDisabledHint,
+                                ));
+                            }
+                        }
 
+                        if !compact {
                             let undo = ui.add_enabled_ui(undo_enabled, |ui| {
                                 widgets::ghost_button(ui, &palette, i18n::t(self.lang, Key::Undo))
                             });
@@ -1836,11 +1864,6 @@ impl App {
                                     Key::UndoDisabledHint,
                                 ));
                             }
-                        }
-
-                        if !compact && let Some(root) = self.settings.roots.first() {
-                            let name = folder_name(&root.path);
-                            widgets::folder_chip(ui, &palette, &name);
                         }
                     });
                 });
@@ -2428,6 +2451,13 @@ impl eframe::App for App {
             }))
             .show(ui, |ui| {
                 self.notice_bar(ui);
+
+                if self.tab == Tab::Vista
+                    && let Some(plan) = &self.plan
+                    && self.reviewed_batch != plan.batch
+                {
+                    self.reviewed_batch = plan.batch.clone();
+                }
 
                 match self.tab {
                     Tab::Inicio => inicio::show(self, ui),

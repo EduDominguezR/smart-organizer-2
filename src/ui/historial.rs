@@ -6,7 +6,7 @@ use super::App;
 use super::theme;
 use super::widgets;
 use crate::i18n::{self, Key};
-use crate::journal::{BatchSummary, format_stamp};
+use crate::journal::format_stamp;
 
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let palette = theme::palette(ui, &app.settings);
@@ -46,9 +46,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
 
     ui.add_space(12.0);
 
-    let batches: Vec<BatchSummary> = app.history.clone();
+    // Sin clonar el historial en cada frame: se trabaja por indices y solo
+    // se copia el identificador del lote cuya accion se pulsa.
+    let count = app.history.len();
 
-    if batches.is_empty() {
+    if count == 0 {
         widgets::empty_state(
             ui,
             &palette,
@@ -63,11 +65,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     }
 
     let row_height = 128.0;
+    let mut pending_undo: Option<(String, usize)> = None;
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
-        .show_rows(ui, row_height, batches.len(), |ui, range| {
+        .show_rows(ui, row_height, count, |ui, range| {
             for index in range {
-                let Some(batch) = batches.get(index) else {
+                let Some(batch) = app.history.get(index) else {
                     continue;
                 };
                 let mut undo = false;
@@ -170,12 +173,16 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 });
 
                 if undo {
-                    app.ask_undo_batch(batch);
+                    pending_undo = Some((batch.id.clone(), batch.files));
                 }
 
                 ui.add_space(8.0);
             }
         });
+
+    if let Some((batch_id, files)) = pending_undo {
+        app.ask_undo_batch(&batch_id, files);
+    }
 
     if export {
         app.export_csv();

@@ -126,6 +126,13 @@ carpeta, deshacer); el resto del texto va sin icono.
 
 ## Registro de cambios visuales
 
+- 2026-12-14 — Refinamiento v3: la barra superior deja de repetir nombre y
+  versión (ya están en la barra del sistema) y muestra a la izquierda la
+  carpeta activa; «Organizar ahora» solo se destaca tras revisar el lote en
+  Vista previa (antes, discreto pero accionable) y «Añadir carpeta» pasa a
+  secundaria en Inicio; Actividad reciente, Archivos por grupo y las métricas
+  de decisión son secciones abiertas con divisores en vez de tarjetas. La
+  franja de revisión y el resto de tokens no cambian.
 - 2026-12-14 — Piloto de Inicio (propuesta visual aprobada): iconos por pestaña
   dibujados con `egui::Painter` (trazo 1,5 px), Inicio a una sola columna sin
   repetir carpeta activa ni quitar métricas útiles (solo pendientes de revisión
