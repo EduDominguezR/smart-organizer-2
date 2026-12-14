@@ -5,7 +5,7 @@ use eframe::egui::{self, Align, Layout, RichText};
 use super::reglas;
 use super::theme::{self, Palette};
 use super::widgets;
-use super::{App, Scope, SettingsSection, Tab};
+use super::{App, Scope, SettingsSection, Tab, folder_name};
 use crate::i18n::{self, Key};
 
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
@@ -57,11 +57,7 @@ fn scope_rows(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
 
     for (index, root) in app.settings.roots.iter().enumerate() {
         if root.overrides.rules.is_some() {
-            let name = root
-                .path
-                .file_name()
-                .map(|name| name.to_string_lossy().into_owned())
-                .unwrap_or_else(|| root.path.display().to_string());
+            let name = folder_name(&root.path);
             choices.push((Scope::Root(index), name));
         }
     }

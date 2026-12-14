@@ -1839,11 +1839,7 @@ impl App {
                         }
 
                         if !compact && let Some(root) = self.settings.roots.first() {
-                            let name = root
-                                .path
-                                .file_name()
-                                .map(|name| name.to_string_lossy().into_owned())
-                                .unwrap_or_else(|| root.path.display().to_string());
+                            let name = folder_name(&root.path);
                             widgets::folder_chip(ui, &palette, &name);
                         }
                     });
@@ -2504,6 +2500,13 @@ pub fn run(lang: Lang) -> Result<(), Error> {
             Error::Gui { detail }
         }
     })
+}
+
+/// Nombre visible de una carpeta raiz: su ultimo componente o la ruta entera.
+pub fn folder_name(path: &Path) -> String {
+    path.file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| path.display().to_string())
 }
 
 /// Ayuda para abrir la carpeta de datos del programa.

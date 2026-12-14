@@ -5,7 +5,7 @@ use eframe::egui::{self, Align, Layout, RichText};
 use super::reglas;
 use super::theme::{self, ACCENTS, Palette};
 use super::widgets;
-use super::{App, Confirm, Notice, Scope, SettingsSection, Tab, data_folder};
+use super::{App, Confirm, Notice, Scope, SettingsSection, Tab, data_folder, folder_name};
 use crate::config::{self, DateSource, Density, FolderProblem, Profile, TextSize, Theme};
 use crate::i18n::{self, Key, Lang};
 
@@ -329,11 +329,7 @@ fn folders(app: &mut App, ui: &mut egui::Ui, palette: &Palette, dirty: &mut bool
                 widgets::folder_icon(ui, palette);
                 ui.vertical(|ui| {
                     ui.set_max_width((ui.available_width() - 190.0).max(120.0));
-                    let name = root
-                        .path
-                        .file_name()
-                        .map(|name| name.to_string_lossy().into_owned())
-                        .unwrap_or_else(|| root.path.display().to_string());
+                    let name = folder_name(&root.path);
                     ui.add(
                         egui::Label::new(
                             RichText::new(name).size(15.0).strong().color(palette.text),
@@ -552,11 +548,7 @@ fn scope_combo(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
 
     for (index, root) in app.settings.roots.iter().enumerate() {
         if root.overrides.categories.is_some() || root.overrides.rules.is_some() {
-            let name = root
-                .path
-                .file_name()
-                .map(|name| name.to_string_lossy().into_owned())
-                .unwrap_or_else(|| root.path.display().to_string());
+            let name = folder_name(&root.path);
             choices.push((Scope::Root(index), name));
         }
     }
