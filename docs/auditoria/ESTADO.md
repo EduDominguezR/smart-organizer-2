@@ -228,9 +228,29 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Espacio libre al cerrar: ≥7,9 GB; sin procesos propios vivos (verificado
   por ruta al cerrar la ejecución completa).
 
+## Autocomprobación — Mejoras Etapa 3 y cierre v6 (2026-12-14)
+
+- `docs/auditoria/DECISIONES-PENDIENTES.md` creado (a–e) sin implementar
+  ninguna; refactors de `reglas::groups`/`duplicados::show` diferidos (sin
+  equivalencia píxel a píxel demostrable) y `journal::undo` intacto.
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios; sin cambios
+  en `dist/`, textos, `DESIGN.md` ni dependencias. Enlaces: 60/60 válidos.
+- Disco: 7,97 GB inicial → 7,97 GB final. RAM libre: 6.399 → 6.378 MB
+  (varianza normal). Procesos propios cerrados al terminar: ninguno vivo
+  (comprobado por ruta en `%TEMP%`/`C:\dev\so-target` y `cargo`/`rustc`).
+  Residuos buscados: sin entradas en `HKCU\...\Run` ni tareas programadas.
+- Informe de cierre: `docs/informe-mejoras.md`. Evaluación: listo para
+  pruebas adicionales (no RC: `dist/` sin regenerar y matriz manual
+  pendiente).
+
 ## Siguiente tarea exacta
 
 Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
 `docs/auditoria/DECISIONES-PENDIENTES.md` (a–e) y refactors solo con
 equivalencia demostrada. Cierre anterior: publicación pendiente documentada
 y matriz manual en `PENDIENTE`.
+
+Ejecución v6 cerrada. Siguiente paso humano: instalar Build Tools y seguir
+`docs/RELEASE-PENDIENTE.md` para regenerar `dist/`; después ejecutar
+`docs/prueba-manual-matriz.md` y resolver las decisiones a–e de
+`DECISIONES-PENDIENTES.md`.
