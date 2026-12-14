@@ -117,8 +117,33 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Espacio libre al cerrar la fase: registrado en el commit (objetivo > 6 GB
   para no borrar el incremental).
 
+## Autocomprobación — Rendimiento/calidad (2026-12-14)
+
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios.
+- Sin cambios de lógica en esta fase (solo medición y documentación).
+- Banco de carga (release, 4.000 archivos): escaneo 789 ms, plan 949 ms,
+  duplicados 2.393 ms, diario 6.000 registros 365 ms — sin regresión frente a
+  la sesión 2 (778/950/2.371/366 ms); no se optimizó nada más por falta de
+  evidencia.
+- Reposo RC (`docs/rendimiento-rc.md`, `measure.ps1`): visible 0,25 % de
+  media (máx. 1 %), minimizada 0 %, bandeja+vigilante 0 %, vigilante 0,13 %;
+  memorias 96,2/96,4/109,3/11,1 MB.
+- Heredadas verificadas por nombre: `same_size_foreign_destination_is_accepted_as_completed`
+  y `ambiguous_trash_names_are_reported_for_manual_review` pasan; CLI
+  organiza y deshace con el binario RC.
+- Compatibilidad ejercida: rutas largas, portable, oscuro/claro, texto
+  grande, siempre en esta máquina (Windows 11). Pendiente con procedimiento:
+  Windows 10, OneDrive real, sin aceleración gráfica (sesión 3 manual).
+- Calidad: auditoría de pánicos sin cambios (3 `expect` justificados de la
+  S2); clippy sin avisos; sin código muerto nuevo.
+- Contraste y `DESIGN.md`: vigentes desde el piloto (sin pares nuevos).
+- Espacio libre al cerrar: ver commit; limpieza de fase solo del
+  `debug\incremental` si bajó de 6 GB.
+
 ## Siguiente tarea exacta
 
-Fase C — Rendimiento, compatibilidad y calidad: medir «antes» con el binario
-actual (ya existe la serie de la S2), optimizar solo lo medido, compatibilidad
-ejercible y calidad. Cerrar con tag `fase-s2`.
+## Siguiente tarea exacta
+
+Fase D — Documentación y Release Candidate: docs y capturas reales de la
+compilación final, validación completa y `build-release.ps1` (registrar el
+error exacto si no enlaza). Cerrar con tag `fase-rc` y limpieza SALIDA.
