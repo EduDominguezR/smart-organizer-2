@@ -22,10 +22,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     egui::Panel::left("ajustes_indice")
         .exact_size(188.0)
         .frame(egui::Frame::NONE.inner_margin(egui::Margin {
-            left: 0,
-            right: 18,
-            top: 0,
-            bottom: 0,
+            // Mismo criterio que el lateral principal (nav_bar en mod.rs).
+            left: 12,
+            right: 12,
+            top: 6,
+            bottom: 8,
         }))
         .show(ui, |ui| {
             ui.vertical(|ui| {

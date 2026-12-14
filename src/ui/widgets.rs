@@ -507,6 +507,9 @@ pub fn nav_entry(
             FontId::proportional(13.0),
             color,
         );
+        // Sin nombre accesible, Narrador/UIA no ven la entrada: se declara.
+        response
+            .widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, true, selected, text));
         response
     } else {
         ui.add_sized(

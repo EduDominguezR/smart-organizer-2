@@ -137,6 +137,11 @@ carpeta, deshacer); el resto del texto va sin icono.
   discrepancias entre este documento y el código (acentos derivados, foco y
   tamaño de ventana). La pestaña avanzada se renombra a «Reglas especiales» en
   el lateral: su contenido es el editor de reglas, no la acción de organizar.
+- 2026-12-14 — Expansión visual: Historial muestra como máximo tres destinos por
+  lote y el resto como «+N» con el detalle en tooltip (una fila por lote, sin
+  envolver); la pantalla avanzada pasa a titularse «Reglas especiales» y el
+  índice de Ajustes usa el mismo margen lateral que la navegación principal.
+  Vista previa ya truncaba con tooltip al recortar (verificado, sin cambios).
 - 2026-12-13 — Sesión 2 técnica: aviso de revisión con rutas, truncado de rutas
   largas en Ajustes, margen del índice lateral, hint de Apariencia, textos de
   confirmación y ventana escalada con el zoom de texto. Sin tocar este contrato.

@@ -125,8 +125,21 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                             ui.add_space(4.0);
 
                             ui.horizontal_wrapped(|ui| {
-                                for destination in &batch.destinations {
+                                // Una fila logica: hasta tres destinos como
+                                // pildoras y el resto como conteo; el detalle
+                                // completo queda en el tooltip y en el lote.
+                                let shown = batch.destinations.iter().take(3);
+                                for destination in shown {
                                     widgets::pill(ui, &palette, destination, palette.success);
+                                }
+                                if batch.destinations.len() > 3 {
+                                    let extra = batch.destinations.len() - 3;
+                                    let label = ui.label(
+                                        RichText::new(format!("+{extra}"))
+                                            .size(12.0)
+                                            .color(palette.muted),
+                                    );
+                                    label.on_hover_text(batch.destinations.join(", "));
                                 }
                             });
 

@@ -15,7 +15,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
             ui.label(
-                RichText::new(i18n::t(app.lang, Key::AdvancedTitle))
+                RichText::new(i18n::t(app.lang, Key::RulesTitle))
                     .size(22.0)
                     .strong()
                     .color(palette.text),

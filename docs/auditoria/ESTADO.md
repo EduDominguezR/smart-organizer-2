@@ -95,7 +95,30 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Espacio libre tras el piloto: 8,00 GB (antes 9,33 GB; limpieza de fase no
   necesaria al superar 6 GB).
 
+## Autocomprobación — Expansión visual (2026-12-14)
+
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios.
+- Sin cambios en lógica de archivos, diario, vigilante ni formatos.
+- Sin datos de ejemplo ni elementos prohibidos; textos nuevos: ninguno en
+  esta fase salvo el renombrado de pestaña (misma clave, ES/EN actualizados).
+- Sin información repetida: Historial acota destinos a 3 + «+N» con tooltip;
+  la pestaña avanzada se titula «Reglas especiales» como su contenido.
+- Contraste: sin pares nuevos; el anillo de foco derivado y el borde primario
+  se aplican a todas las pantallas (tabla de la fase piloto sigue vigente).
+- Foco/accesibilidad: detectado al capturar que la entrada lateral con icono
+  perdía el nombre accesible; corregido con `WidgetInfo::selected`
+  (UIA encuentra ahora Inicio/Vista previa/Historial/Reglas especiales/
+  Ajustes por nombre).
+- Verificado en GUI real: Historial con lote de 5 destinos («+2»), Vista
+  previa (ya truncaba con tooltip, sin cambios), Reglas especiales y lateral
+  principal. Bandeja: menú del sistema operativo, sin superficie visual
+  propia que cambiar.
+- `DESIGN.md` actualizado con el registro de la expansión.
+- Espacio libre al cerrar la fase: registrado en el commit (objetivo > 6 GB
+  para no borrar el incremental).
+
 ## Siguiente tarea exacta
 
-`VISUAL-EXPANSION` — extender el sistema del piloto al resto de pantallas
-(ver `PROPUESTA-VISUAL.md` §A) y cerrar con tag `fase-expansion`.
+Fase C — Rendimiento, compatibilidad y calidad: medir «antes» con el binario
+actual (ya existe la serie de la S2), optimizar solo lo medido, compatibilidad
+ejercible y calidad. Cerrar con tag `fase-s2`.
