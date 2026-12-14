@@ -11,7 +11,7 @@
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::mpsc::{self, Receiver, SyncSender};
 use std::time::{Duration, Instant, SystemTime};
 
 use notify::{Event, RecursiveMode, Watcher};
@@ -40,7 +40,10 @@ pub fn run(mut settings: Settings) -> Result<(), Error> {
         return Err(Error::NoRoots);
     }
 
-    let (sender, receiver) = mpsc::channel::<Wake>();
+    // Canal acotado: durante una pasada larga, una rafaga de eventos no debe
+    // acumular memoria sin limite. Descartar un aviso de mas es seguro: al
+    // terminar la pasada se comprueba si llego algo nuevo (drain_after).
+    let (sender, receiver) = mpsc::sync_channel::<Wake>(64);
     let (mut watcher, mut destinations, mut protected) =
         build_watcher(&settings, &roots, sender.clone())?;
     let _config_watcher = build_config_watcher(sender.clone());
@@ -150,7 +153,7 @@ pub fn run(mut settings: Settings) -> Result<(), Error> {
                 // Los eventos del propio lote ya no interesan. Si mientras
                 // tanto llego algo distinto, se vuelve a disparar una pasada.
                 if drain_after(&receiver, &own, &destinations, &protected) {
-                    let _ = sender.send(Wake::Changed(Vec::new()));
+                    let _ = sender.try_send(Wake::Changed(Vec::new()));
                 }
                 last_run = Instant::now();
             }
@@ -163,7 +166,7 @@ pub fn run(mut settings: Settings) -> Result<(), Error> {
 fn build_watcher(
     settings: &Settings,
     roots: &[PathBuf],
-    sender: Sender<Wake>,
+    sender: SyncSender<Wake>,
 ) -> Result<(notify::RecommendedWatcher, Vec<String>, HashSet<String>), Error> {
     let destinations = destination_dirs(settings);
     let filtered_destinations = destinations.clone();
@@ -183,7 +186,7 @@ fn build_watcher(
             .iter()
             .any(|path| !ignored(path, &filtered_destinations, &filtered_protected))
         {
-            let _ = sender.send(Wake::Changed(event.paths));
+            let _ = sender.try_send(Wake::Changed(event.paths));
         }
     })
     .map_err(|err| Error::Watch {
@@ -203,7 +206,7 @@ fn build_watcher(
 
 /// Avisa cuando se guarda `config.toml` para no despertar cada medio segundo
 /// solo para preguntar si cambio. Vigila la carpeta, pero filtra el nombre.
-fn build_config_watcher(sender: Sender<Wake>) -> Option<notify::RecommendedWatcher> {
+fn build_config_watcher(sender: SyncSender<Wake>) -> Option<notify::RecommendedWatcher> {
     let path = config::config_path().ok()?;
     let parent = path.parent()?.to_path_buf();
     let wanted = key(&path);
@@ -215,7 +218,7 @@ fn build_config_watcher(sender: Sender<Wake>) -> Option<notify::RecommendedWatch
                 path == wanted || path == stop
             })
         {
-            let _ = sender.send(Wake::Config);
+            let _ = sender.try_send(Wake::Config);
         }
     })
     .ok()?;
@@ -234,7 +237,7 @@ fn reload(
     debounce: &mut Duration,
     schedule: &mut Option<Duration>,
     known_stamp: &mut Option<SystemTime>,
-    sender: &Sender<Wake>,
+    sender: &SyncSender<Wake>,
 ) {
     let Some(stamp) = config_stamp() else {
         return;
