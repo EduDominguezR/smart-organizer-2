@@ -2506,14 +2506,6 @@ pub fn run(lang: Lang) -> Result<(), Error> {
     })
 }
 
-/// Texto de la ultima organizacion, en la zona local.
-pub fn last_run_label(app: &App) -> String {
-    match app.history.first() {
-        Some(batch) => i18n::last_organized(app.lang, &crate::journal::format_stamp(&batch.at)),
-        None => i18n::t(app.lang, Key::LastOrganizeNever).to_string(),
-    }
-}
-
 /// Ayuda para abrir la carpeta de datos del programa.
 pub fn data_folder() -> Result<std::path::PathBuf, Error> {
     let dir = config::config_dir()?;

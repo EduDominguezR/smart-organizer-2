@@ -42,7 +42,6 @@ pub enum Key {
     WizardBack,
     WizardLast,
     Watching,
-    LastOrganizeNever,
     LastOrganize,
     PendingReview,
     Scanning,
@@ -52,9 +51,6 @@ pub enum Key {
     ColAction,
     ColFiles,
     ColDestination,
-    TotalOrganized,
-    SpaceFreed,
-    ActiveRules,
     PreviewTitle,
     PreviewSummary,
     PreviewEmpty,
@@ -499,7 +495,6 @@ pub const ALL_KEYS: &[Key] = &[
     Key::WizardBack,
     Key::WizardLast,
     Key::Watching,
-    Key::LastOrganizeNever,
     Key::LastOrganize,
     Key::PendingReview,
     Key::Scanning,
@@ -509,9 +504,6 @@ pub const ALL_KEYS: &[Key] = &[
     Key::ColAction,
     Key::ColFiles,
     Key::ColDestination,
-    Key::TotalOrganized,
-    Key::SpaceFreed,
-    Key::ActiveRules,
     Key::PreviewTitle,
     Key::PreviewSummary,
     Key::PreviewEmpty,
@@ -979,8 +971,6 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::WizardLast) => "Move the files",
         (Lang::Es, K::Watching) => "Vigilando",
         (Lang::En, K::Watching) => "Watching",
-        (Lang::Es, K::LastOrganizeNever) => "Todavía no se organizó nada",
-        (Lang::En, K::LastOrganizeNever) => "Nothing organized yet",
         (Lang::Es, K::LastOrganize) => "Última organización",
         (Lang::En, K::LastOrganize) => "Last organized",
         (Lang::Es, K::PendingReview) => "Pendientes de revisión",
@@ -999,12 +989,6 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::ColFiles) => "Files",
         (Lang::Es, K::ColDestination) => "Destino",
         (Lang::En, K::ColDestination) => "Destination",
-        (Lang::Es, K::TotalOrganized) => "Archivos organizados",
-        (Lang::En, K::TotalOrganized) => "Files organized",
-        (Lang::Es, K::SpaceFreed) => "Espacio movido",
-        (Lang::En, K::SpaceFreed) => "Space moved",
-        (Lang::Es, K::ActiveRules) => "Reglas y grupos activos",
-        (Lang::En, K::ActiveRules) => "Active rules and groups",
         (Lang::Es, K::PreviewTitle) => "Esto es lo que se movería",
         (Lang::En, K::PreviewTitle) => "This is what would move",
         (Lang::Es, K::PreviewSummary) => "Se moverían {files} archivos a {destinations}.",
@@ -2492,13 +2476,6 @@ pub fn active_folders(lang: Lang, folders: usize) -> String {
         (Lang::Es, _) => format!("{folders} carpetas activas"),
         (Lang::En, 1) => "1 active folder".to_string(),
         (Lang::En, _) => format!("{folders} active folders"),
-    }
-}
-
-pub fn last_organized(lang: Lang, when: &str) -> String {
-    match lang {
-        Lang::Es => format!("Última organización: {when}"),
-        Lang::En => format!("Last organized: {when}"),
     }
 }
 
