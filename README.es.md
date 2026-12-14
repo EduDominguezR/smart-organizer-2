@@ -227,10 +227,11 @@ la papelera**.
 
 ## Recursos medidos
 
-Las cifras siguientes son mediciones históricas de la versión anterior de
-6.545.920 bytes. Se conservan para comparar y **no** son mediciones de la versión
-actual, que usa `panic = "unwind"` e incluye la recuperación y los reinicios
-nuevos. Las mediciones nuevas están pendientes.
+La primera tabla es histórica (versión anterior de 6.545.920 bytes) y se conserva
+para comparar. La tabla siguiente sí mide la versión actual: se tomó el
+13/12/2026 sobre el ejecutable de 7.086.592 bytes compilado tras optimizar el
+escaneo en la sesión 2. El detalle por segundo está en
+[`docs/rendimiento-sesion2-despues.md`](docs/rendimiento-sesion2-despues.md).
 
 Medido en Windows 11, 1920x1080 al 125 %, en `DESKTOP-9U3MDFQ`. La CPU es el
 porcentaje medio de un núcleo lógico; la memoria es el conjunto de trabajo. Cada
@@ -245,25 +246,27 @@ terminar el arranque y el primer repintado.
 | GUI en bandeja + vigilante | 0,52 % | 106,5 MB | 0,02 % | 108,8 MB |
 | Vigilante solo (`--watch`) | 0,35 % | 10,4 MB | 0,00 % | 10,6 MB |
 
-Mediciones pendientes de la versión actual (rellena cada celda con la muestra
-real; no copies las cifras históricas):
+Mediciones de la versión actual (sesión 2, 13/12/2026;
+[`docs/rendimiento-sesion2-despues.md`](docs/rendimiento-sesion2-despues.md)):
 
 | Estado | CPU % | Memoria MB | Equipo | Versión de Windows | Fecha |
 | --- | ---: | ---: | --- | --- | --- |
-| GUI visible, en reposo | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir |
-| GUI minimizada | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir |
-| GUI en bandeja + vigilante | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir |
-| Vigilante solo (`--watch`) | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir | TODO: Medir |
+| GUI visible, en reposo | 0,00 % | 97,0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
+| GUI minimizada | 0,00 % | 96,7 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
+| GUI en bandeja + vigilante | 0,00 % | 109,2 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
+| Vigilante solo (`--watch`) | 0,00 % | 11,1 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
 
-La versión final anterior promedió 0,00 % de CPU con la ventana visible,
-minimizada y con el vigilante solo, y 0,02 % con la ventana oculta en la bandeja.
+La versión actual promedió 0,00 % de CPU en los cuatro estados y 0 % también
+como máximo en las 60 muestras de cada estado. La versión final anterior
+promedió 0,00 % con la ventana visible, minimizada y con el vigilante solo, y
+0,02 % con la ventana oculta en la bandeja.
 Una muestra suelta de 1 segundo todavía puede marcar 1 %, que el Administrador de
 tareas redondea a 0 %. El ejecutable era un 19,9 % más pequeño que la compilación
 con `opt-level = 3`.
 
 Las muestras, el entorno y el método completo están en
-[`docs/rendimiento.md`](docs/rendimiento.md). La tabla vacía de la versión actual
-también está en [`docs/checklist-pruebas.md`](docs/checklist-pruebas.md).
+[`docs/rendimiento.md`](docs/rendimiento.md). Las mismas cifras de la versión
+actual están en [`docs/checklist-pruebas.md`](docs/checklist-pruebas.md).
 
 ## Datos, modo portable, copia y reinicio
 

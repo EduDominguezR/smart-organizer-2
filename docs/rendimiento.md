@@ -7,9 +7,40 @@ conjunto de trabajo. Los números son de la versión final anterior sin firmar
 una prueba de batería ni una medida de GPU.
 
 La versión actual cambia a `panic = "unwind"`, añade recuperación del diario y
-reinicio supervisado, y ocupa 7.063.040 bytes. **No hay mediciones nuevas**: las
-cifras de abajo son históricas y no deben presentarse como las de la versión
-actual. La tabla vacía está en [`checklist-pruebas.md`](checklist-pruebas.md).
+reinicio supervisado, y ocupa 7.063.040 bytes (compilación anterior de
+publicación). La sesión 2 midió la versión actual el 13/12/2026 con el
+ejecutable gnu de 7.086.592 bytes: las cifras están en la sección siguiente y
+en [`rendimiento-sesion2-despues.md`](rendimiento-sesion2-despues.md). Las
+tablas históricas de más abajo no son de la versión actual.
+
+## Versión actual (sesión 2, 13/12/2026)
+
+Misma máquina y método (`scripts/measure.ps1`, 60 muestras por estado). Antes
+de optimizar, la GUI minimizada promedió 0,47 % de CPU y 101,8 MB; después de
+la optimización del escaneo, los cuatro estados promediaron 0,00 %:
+
+| Estado | CPU media | Memoria media |
+| --- | ---: | ---: |
+| GUI visible, en reposo | 0,00 % | 97,0 MB |
+| GUI minimizada | 0,00 % | 96,7 MB |
+| GUI en bandeja + vigilante | 0,00 % | 109,2 MB |
+| Vigilante solo (`--watch`) | 0,00 % | 11,1 MB |
+
+Carga de trabajo con [`examples/bench.rs`](../examples/bench.rs) (4.000
+archivos, 6.000 registros en el diario), repetida al cerrar la sesión 2:
+
+| Operación | Al inicio de la sesión 2 | Al cerrar la sesión 2 |
+| --- | ---: | ---: |
+| Escaneo de 4.000 archivos | 1.230 ms | 778 ms |
+| Plan completo de organización | 1.416 ms | 950 ms |
+| Búsqueda de duplicados (400 pares) | 2.859 ms | 2.371 ms |
+| Abrir diario de 6.000 registros | — | 366 ms |
+| Guardar ajustes | — | 1,5 ms |
+| Cargar ajustes | — | 0,2 ms |
+
+La única optimización aplicada fue canonizar cada carpeta una vez durante el
+escaneo en vez de una vez por archivo. No se añadieron cachés ni hilos: las
+mediciones de reposo no los justificaban.
 
 ## Antes y después
 
