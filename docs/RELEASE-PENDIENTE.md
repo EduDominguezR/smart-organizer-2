@@ -28,6 +28,26 @@ error: could not compile `quote` (build script) due to 1 previous error
 Salida del script: **101**. `dist/` y `SHA256SUMS.txt` quedaron intactos
 (hashes idénticos antes y después, comprobados en esta ejecución).
 
+## Diagnóstico V4 (2026-12-14): qué falta exactamente
+
+Comprobado con `rustup show`, `rustc -Vv`, `where.exe`, `vswhere.exe` y el
+registro de certificados:
+
+- Rust: `stable-x86_64-pc-windows-msvc` (por defecto) y
+  `stable-x86_64-pc-windows-gnu` instalados; targets msvc y gnu presentes.
+- **`link.exe`, `cl.exe` y `signtool.exe`: no existen en el sistema**
+  (`where.exe` sin resultados; no hay carpeta de Visual Studio ni de
+  Windows SDK en `Program Files`, y `vswhere.exe` tampoco está).
+- **Certificados:** ningún certificado en `Cert:\CurrentUser\My` ni en
+  `Cert:\LocalMachine\My`; sin `signtool` tampoco hay con qué firmar, y no
+  se crea ningún autofirmado.
+- Componente externo necesario: **Visual Studio Build Tools con la carga
+  «Desarrollo de escritorio con C++»** (aporta MSVC `link.exe`/`cl.exe` y el
+  Windows SDK con `signtool.exe`), más un certificado de firma de código
+  válido para firmar. Hasta entonces los binarios de `dist/` permanecen
+  **sin firmar** (SmartScreen puede avisar en el primer arranque) — verificado
+  con `Get-AuthenticodeSignature`: `NotSigned`.
+
 ## Pasos exactos para regenerar `dist/`
 
 1. Instalar **Visual Studio Build Tools** (o Visual Studio) con la carga de

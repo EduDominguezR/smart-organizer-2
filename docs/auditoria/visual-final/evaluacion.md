@@ -19,3 +19,18 @@ lo que mejora objetivamente.
 Descartado en esta fase por no mejorar objetivamente: más iconos nuevos,
 animaciones de transición, tarjetas adicionales y cualquier cambio de tokens
 de `DESIGN.md` distinto de la barra superior y las superficies de Inicio.
+
+## Actualización V4 (2026-12-14)
+
+- Las capturas de Inicio/Vista previa de esta carpeta siguen representando el
+  producto: el código visual no cambió desde entonces.
+- **Bandeja:** no se pudo capturar el menú en este equipo (el dock
+  personalizado del usuario oculta la bandeja clásica del sistema). Sí se
+  verificó el comportamiento: al cerrar la ventana con `background = true`
+  la app permanece en bandeja con su vigilante (2 procesos propios), y el
+  procedimiento exacto de captura queda en `docs/prueba-manual-matriz.md`.
+  Las capturas `bandeja.*.png` de `docs/screenshots/` siguen siendo las
+  anteriores al rediseño (el menú del sistema y su código no cambiaron).
+- **Escalado:** el equipo está al 125 % (todas las capturas). Al 100 % y 150 %
+  queda **pendiente** cambiar la escala del sistema y repetir (la ventana ya
+  estaba verificada con texto grande/mínimo en la sesión 2).
