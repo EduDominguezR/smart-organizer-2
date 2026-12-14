@@ -18,6 +18,7 @@ su etiqueta.
 | `rendimiento-opt.md` (+ CSV) | Tras la limpieza de código de la Etapa 2 de optimización | 7.090.688 B (gnu) |
 | `rendimiento-v3-antes.md` (+ CSV) | Antes del refinamiento v3 (con memoria privada) | 7.090.688 B (gnu) |
 | `rendimiento-v3-final.md` (+ CSV) | **Vigente:** tras el refinamiento visual v3 y la liberación acotada de memoria | 7.085.056 B (gnu) |
+| `rendimiento-mem-antes.md` (+ CSV) | Auditoría de memoria: misma compilación que v3-final (sin cambios de código) | 7.085.056 B (gnu) |
 
 Para medir una compilación nueva (deja `rendimiento-<etiqueta>.md` y su CSV
 en esta carpeta):
