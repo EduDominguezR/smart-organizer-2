@@ -34,3 +34,16 @@ de `DESIGN.md` distinto de la barra superior y las superficies de Inicio.
 - **Escalado:** el equipo está al 125 % (todas las capturas). Al 100 % y 150 %
   queda **pendiente** cambiar la escala del sistema y repetir (la ventana ya
   estaba verificada con texto grande/mínimo en la sesión 2).
+
+## Actualización V4.1 (2026-12-14)
+
+- **Bandeja:** nuevo intento con el escritorio visible (dock personalizado
+  del usuario en vez de la barra clásica de Windows): el icono de la app no
+  es alcanzable en esa superficie. El comportamiento sí se verificó (al
+  cerrar con `background = true` la GUI y su vigilante siguen vivos); la
+  captura del menú sigue **pendiente** con el procedimiento de la matriz.
+- **Escalado 100 %:** intentado con override por aplicación `DPIUNAWARE`
+  sobre la copia de prueba: sin efecto (conciencia por monitor del binario);
+  el valor del registro se retiró. Sigue pendiente cambiar la escala global.
+- **Teclado:** verificado con foco real (Tab/Shift+Tab/Enter por UIA) — ver
+  `docs/prueba-manual-matriz.md` fila 12.

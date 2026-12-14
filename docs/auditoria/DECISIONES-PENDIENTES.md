@@ -1,5 +1,13 @@
 # Decisiones pendientes de producto y mantenibilidad
 
+Clasificación V4.1 (2026-12-14): ninguna se implementó (congelamiento de
+alcance). Estado de cada una tras revisar requisitos y código:
+(a) requiere decisión del propietario; (b) requiere decisión del propietario
+(definir el cierre de la revisión); (c) requiere decisión del propietario
+(etiqueta visible sí/no); (d) bloqueada por dependencia externa (certificado
+y `signtool` ausentes); (e) bloqueada por dependencia externa (repo público
+pendiente en `DATOS-PENDIENTES.md`). Detalle por decisión abajo.
+
 Sin implementar en esta ejecución (instrucción expresa para a–c). Para cada
 decisión: comportamiento actual (verificado en código), problema, dos
 opciones con riesgos, recomendación y pruebas a añadir antes de implementarla.
