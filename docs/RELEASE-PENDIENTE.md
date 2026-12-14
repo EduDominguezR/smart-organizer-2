@@ -2,13 +2,13 @@
 
 ## Desfase actual de `dist/`
 
-Los ejecutables de `dist/` (`Smart Organizer.exe` 7.063.040 bytes,
-`smart-organizer-cli.exe` 1.846.272 bytes) son **anteriores al rediseño
-visual** (piloto + expansión) y a la optimización de código: corresponden al
-estado de la sesión 1. **No deben distribuirse** como versión actual hasta
-regenerarlos con el procedimiento de abajo. Los hashes publicados en
-`dist/SHA256SUMS.txt` siguen siendo válidos para esos binarios antiguos
-(verificados coincidentes el 2026-12-14).
+Actualizado en la etapa GUI-first: `dist/` contiene únicamente la GUI
+actual (`Smart Organizer.exe`, compilación gnu verificada de la evolución
+visual y la optimización), sin el ejecutable CLI (herramienta opcional de
+desarrollo, no distribuida). Sigue **sin firmar** y la publicación msvc
+regenerada con el script sigue pendiente por el error de abajo; los hashes
+de `dist/SHA256SUMS.txt` corresponden a los archivos actuales (verificados
+el 2026-12-14).
 
 ## Error exacto al intentar publicar en este equipo
 
@@ -59,10 +59,10 @@ registro de certificados:
    powershell -ExecutionPolicy Bypass -File .\build-release.ps1
    ```
 
-   El script compila GUI (msvc) y CLI (`--no-default-features --features cli`),
-   copia ambos a `dist/`, intenta firmar si hay `signtool` y variables de
-   certificado (si no, avisa y deja los binarios sin firmar) y regenera
-   `dist/SHA256SUMS.txt` con los SHA-256 de todo lo publicado.
+   El script compila solo la GUI (msvc), la copia a `dist/`, intenta firmar
+   si hay `signtool` y variables de certificado (si no, avisa y deja el
+   binario sin firmar) y regenera `dist/SHA256SUMS.txt` con los SHA-256 de
+   todo lo publicado. La CLI opcional no se publica (ver README).
 3. Verificar la salida: el script lista los archivos de `dist/` con tamaño y
    fecha; debe terminar sin el error de `link.exe`.
 4. Comprobar los hashes a mano:
@@ -77,10 +77,11 @@ registro de certificados:
    copia `dist\Smart Organizer.exe` a una carpeta temporal, crea la carpeta
    `portable` al lado, añade una carpeta de prueba con archivos variados y
    ejecuta Vista previa → Organizar ahora → Deshacer una vez por idioma.
-6. Archivos de `dist/` que se regeneran: `Smart Organizer.exe`,
-   `smart-organizer-cli.exe` y `SHA256SUMS.txt` (contenido: `LEEME.txt`,
-   `README.txt` y los dos ejecutables). Nada más debe cambiar a mano.
+6. Archivos de `dist/` que se regeneran: `Smart Organizer.exe` y
+   `SHA256SUMS.txt` (contenido: `LEEME.txt`, `README.txt` y el ejecutable
+   GUI). Nada más debe cambiar a mano.
 
-Un binario gnu verificado (`C:\dev\so-target\release`, 7.090.688 bytes)
-**no** sustituye a los de `dist/`: es otra toolchain y no forma parte de la
-publicación mientras el procedimiento anterior no se complete.
+Nota de estado: por decisión expresa del propietario, `dist/` contiene hoy
+la compilación gnu verificada más reciente (7.085.056 bytes) en lugar del
+binario msvc antiguo; sigue sin firmar. Regenerar con msvc (pasos 1–5)
+sustituirá ese archivo cuando el entorno lo permita.

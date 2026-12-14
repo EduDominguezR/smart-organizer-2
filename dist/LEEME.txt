@@ -10,7 +10,6 @@ Windows 10/11, 64 bits. No necesita instalador ni permisos de administrador.
 ARCHIVOS
 --------
 Smart Organizer.exe       Aplicación con interfaz y vigilante oculto.
-smart-organizer-cli.exe   Versión de consola.
 SHA256SUMS.txt            SHA-256 de cada archivo de esta versión.
 LEEME.txt                 Este archivo.
 README.txt                Instructions in English.
@@ -75,7 +74,7 @@ descargarlo; no demuestra que el programa sea seguro ni que el autor sea de
 confianza.
 
 SHA-256 de Smart Organizer.exe:
-  77CF5BB77DBAC252056A7E793EF7C4E366025C688D6068497A9CF1EA1D4B767E
+  20FF6B78B753982CB3CC53A0C23E53CDFE75D9C07C7954543CB62507F6A9A3A5
 
 En PowerShell:
 

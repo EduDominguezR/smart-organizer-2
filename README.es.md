@@ -129,7 +129,6 @@ La guía de primer arranque ofrece el mismo camino y se puede saltar.
 La versión actual está en [`dist/`](dist/):
 
 - `Smart Organizer.exe`: interfaz gráfica (y modo vigilante oculto).
-- `smart-organizer-cli.exe`: versión de consola para automatizar.
 - `SHA256SUMS.txt`: SHA-256 de cada archivo de la versión.
 - `README.txt` / `LEEME.txt`: instrucciones breves en inglés y español.
 
@@ -150,8 +149,7 @@ el programa sea seguro ni que el autor sea de confianza.
 ### SHA-256
 
 ```text
-77CF5BB77DBAC252056A7E793EF7C4E366025C688D6068497A9CF1EA1D4B767E  Smart Organizer.exe
-8E31EEE27371FE261D5A1F54CB5DC8E3BD4BF82FE5A9E1CF8F4DCC9F90BCC1FD  smart-organizer-cli.exe
+20FF6B78B753982CB3CC53A0C23E53CDFE75D9C07C7954543CB62507F6A9A3A5  Smart Organizer.exe
 ```
 
 `dist/SHA256SUMS.txt` es la lista autorizada de la versión actual. Compruébala
@@ -378,8 +376,8 @@ cargo test
 .\build-release.ps1
 ```
 
-`build-release.ps1` compila la interfaz y la CLI, quita las rutas absolutas de
-compilación, copia ambos ejecutables a `dist/` y escribe `SHA256SUMS.txt`. No
+`build-release.ps1` compila la interfaz, quita las rutas absolutas de
+compilación, copia el ejecutable a `dist/` y escribe `SHA256SUMS.txt`. No
 toca tus documentos.
 
 La firma opcional usa `signtool.exe` del SDK de Windows, disponible en PATH o en
@@ -401,21 +399,22 @@ descrito.
 Las pruebas cubren agrupación, selección y verificación de duplicados, filtrado
 de eventos del vigilante y límites del debounce, recuperación de entradas
 pendientes del diario y copia y guardado atómico de la configuración. La suite
-actual tiene 57 pruebas. La versión medida histórica usó `opt-level = "s"` y LTO;
+actual tiene 70 pruebas. La versión medida histórica usó `opt-level = "s"` y LTO;
 el perfil está en `Cargo.toml`.
 
-La versión actual sin firmar ocupa 7.063.040 bytes para la GUI y 1.846.272 bytes
-para el CLI. Cambiar `panic = "abort"` por `panic = "unwind"` y añadir la
-recuperación y los reinicios aumentó el ejecutable de la GUI en 517.120 bytes
-(7,9 %) frente a la versión anterior de 6.545.920 bytes.
+La versión actual sin firmar ocupa 7.085.056 bytes para la GUI.
 
-Ejemplos de CLI:
+### CLI opcional (desarrollo)
+
+La distribución estándar es solo la GUI. Para desarrollo, pruebas o
+diagnóstico puedes compilar la CLI opcional (no se publica en `dist/`):
 
 ```powershell
-.\smart-organizer-cli.exe --organize "C:\Users\me\Downloads" --dry-run
-.\smart-organizer-cli.exe --organize "C:\Users\me\Downloads"
-.\smart-organizer-cli.exe --undo-last
-.\smart-organizer-cli.exe --watch
+cargo build --release --no-default-features --features cli
+.\target\release\smart-organizer-cli.exe --organize "C:\Users\me\Downloads" --dry-run
+.\target\release\smart-organizer-cli.exe --organize "C:\Users\me\Downloads"
+.\target\release\smart-organizer-cli.exe --undo-last
+.\target\release\smart-organizer-cli.exe --watch
 ```
 
 ## Privacidad

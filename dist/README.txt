@@ -10,7 +10,6 @@ Windows 10/11, 64-bit. No installer and no administrator rights are required.
 FILES
 -----
 Smart Organizer.exe       Desktop app and hidden watcher.
-smart-organizer-cli.exe   Command-line build.
 SHA256SUMS.txt            SHA-256 of every file in this release.
 LEEME.txt                 Instrucciones en español.
 README.txt                This file.
@@ -73,7 +72,7 @@ hash the author published and that it was not corrupted in transit; it does not
 prove that the program is safe or that the author is trustworthy.
 
 SHA-256 of Smart Organizer.exe:
-  77CF5BB77DBAC252056A7E793EF7C4E366025C688D6068497A9CF1EA1D4B767E
+  20FF6B78B753982CB3CC53A0C23E53CDFE75D9C07C7954543CB62507F6A9A3A5
 
 In PowerShell:
 

@@ -124,7 +124,6 @@ The first-run guide offers the same path and can be skipped.
 The current release is in [`dist/`](dist/):
 
 - `Smart Organizer.exe` — GUI (and hidden watcher mode).
-- `smart-organizer-cli.exe` — command-line build for automation.
 - `SHA256SUMS.txt` — SHA-256 of every file in the release.
 - `README.txt` / `LEEME.txt` — short English and Spanish instructions.
 
@@ -145,8 +144,7 @@ or that the author is trustworthy.
 ### SHA-256
 
 ```text
-77CF5BB77DBAC252056A7E793EF7C4E366025C688D6068497A9CF1EA1D4B767E  Smart Organizer.exe
-8E31EEE27371FE261D5A1F54CB5DC8E3BD4BF82FE5A9E1CF8F4DCC9F90BCC1FD  smart-organizer-cli.exe
+20FF6B78B753982CB3CC53A0C23E53CDFE75D9C07C7954543CB62507F6A9A3A5  Smart Organizer.exe
 ```
 
 `dist/SHA256SUMS.txt` is the authoritative list for the current release. Verify
@@ -368,8 +366,8 @@ cargo test
 .\build-release.ps1
 ```
 
-`build-release.ps1` builds the GUI and the CLI, remaps absolute build paths,
-copies both into `dist/`, and writes `SHA256SUMS.txt`. It does not touch user
+`build-release.ps1` builds the GUI, remaps absolute build paths,
+copies the executable into `dist/`, and writes `SHA256SUMS.txt`. It does not touch user
 documents.
 
 Optional signing uses `signtool.exe` from the Windows SDK, available on PATH or
@@ -390,21 +388,22 @@ behavior described here.
 
 Tests cover grouping, duplicate selection and verification, watcher event
 filtering and debounce limits, pending-journal review recovery, and config
-backup and atomic save. The current suite has 57 tests. The measured historical
+backup and atomic save. The current suite has 70 tests. The measured historical
 release used `opt-level = "s"` and LTO; see `Cargo.toml` for the profile.
 
-The current unsigned release is 7,063,040 bytes for the GUI and 1,846,272 bytes
-for the CLI. Changing `panic = "abort"` to `panic = "unwind"` and adding the
-recovery and restart code grew the GUI executable by 517,120 bytes (7.9 %)
-compared with the previous 6,545,920-byte build.
+The current unsigned release is 7,085,056 bytes for the GUI.
 
-CLI examples:
+### Optional CLI (development)
+
+The standard distribution is the GUI only. For development, testing or
+diagnostics you can build the optional CLI (it is not published in `dist/`):
 
 ```powershell
-.\smart-organizer-cli.exe --organize "C:\Users\me\Downloads" --dry-run
-.\smart-organizer-cli.exe --organize "C:\Users\me\Downloads"
-.\smart-organizer-cli.exe --undo-last
-.\smart-organizer-cli.exe --watch
+cargo build --release --no-default-features --features cli
+.\target\release\smart-organizer-cli.exe --organize "C:\Users\me\Downloads" --dry-run
+.\target\release\smart-organizer-cli.exe --organize "C:\Users\me\Downloads"
+.\target\release\smart-organizer-cli.exe --undo-last
+.\target\release\smart-organizer-cli.exe --watch
 ```
 
 ## Privacy
