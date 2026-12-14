@@ -42,6 +42,13 @@ La única optimización aplicada fue canonizar cada carpeta una vez durante el
 escaneo en vez de una vez por archivo. No se añadieron cachés ni hilos: las
 mediciones de reposo no los justificaban.
 
+El candidato RC se midió el 14/12/2026 con el ejecutable gnu de 7.091.200
+bytes tras la evolución visual (`rendimiento-rc.md`): visible 0,25 %/96,2 MB,
+minimizada 0,00 %/96,4 MB, bandeja+vigilante 0,00 %/109,3 MB y vigilante solo
+0,13 %/11,1 MB. El banco de carga se repitió sin regresión (escaneo 789 ms,
+plan 949 ms, duplicados 2.393 ms, diario 365 ms), así que no se optimizó nada
+más.
+
 ## Antes y después
 
 El estado «antes» es la versión de referencia de 7.941.632 bytes. El estado

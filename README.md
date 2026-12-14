@@ -222,9 +222,9 @@ review each group, choose the copy to keep, then **Send to Recycle Bin**.
 
 The first table is historical (the previous 6,545,920-byte build) and is kept
 for comparison. The next table does measure the current build: it was taken on
-2026-12-13 with the 7,086,592-byte executable compiled after the session-2 scan
-optimization. The per-second detail is in
-[`docs/rendimiento-sesion2-despues.md`](docs/rendimiento-sesion2-despues.md).
+2026-12-14 with the 7,091,200-byte executable compiled after the visual
+evolution (pilot and expansion). The per-second detail is in
+[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md).
 
 Measured on Windows 11, 1920x1080 at 125% scaling, on `DESKTOP-9U3MDFQ`.
 CPU is the average percentage of one logical core; memory is the working set.
@@ -239,20 +239,20 @@ the first repaint finish.
 | GUI in tray + watcher | 0.52 % | 106.5 MB | 0.02 % | 108.8 MB |
 | Watcher only (`--watch`) | 0.35 % | 10.4 MB | 0.00 % | 10.6 MB |
 
-Measurements of the current build (session 2, 2026-12-13;
-[`docs/rendimiento-sesion2-despues.md`](docs/rendimiento-sesion2-despues.md)):
+Measurements of the current build (RC, 2026-12-14;
+[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md)):
 
 | State | CPU % | Memory MB | Computer | Windows version | Date |
 | --- | ---: | ---: | --- | --- | --- |
-| GUI visible, idle | 0.00 % | 97.0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
-| GUI minimized | 0.00 % | 96.7 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
-| GUI in tray + watcher | 0.00 % | 109.2 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
-| Watcher only (`--watch`) | 0.00 % | 11.1 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-13 |
+| GUI visible, idle | 0.25 % | 96.2 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI minimized | 0.00 % | 96.4 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI in tray + watcher | 0.00 % | 109.3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| Watcher only (`--watch`) | 0.13 % | 11.1 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
 
-The current build averaged 0.00 % CPU in all four states, and 0 % maximum too
-across the 60 samples of each state. The previous final release averaged
-0.00 % CPU in the visible, minimized and watcher-only states and 0.02 % with
-the window hidden in the tray. A single
+Session 2 averaged 0.00 % for the visible GUI; the difference of hundredths
+is within the noise of a one-sample-per-second measurement. The previous
+final release averaged 0.00 % CPU in the visible, minimized and watcher-only
+states and 0.02 % with the window hidden in the tray. A single
 1-second sample can still show 1 %, which Task Manager rounds to 0 %. The
 executable was 19.9 % smaller than the `opt-level = 3` build.
 

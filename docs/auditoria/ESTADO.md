@@ -140,10 +140,26 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Espacio libre al cerrar: ver commit; limpieza de fase solo del
   `debug\incremental` si bajó de 6 GB.
 
+## Autocomprobación — RC (2026-12-14)
+
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios; release gnu
+  compilado (7.091.200 bytes medidos).
+- `build-release.ps1` falla con `error: linker 'link.exe' not found`
+  (salida 101); `dist/` intacto, hashes idénticos antes/después.
+- Capturas reales regeneradas (6 pantallas × ES oscuro/EN claro + primer
+  arranque); bandeja no regenerada (menú del SO, código intacto).
+- Contraste vigente: texto ≥4,5:1, foco/borde ≥3:1 (172 pares).
+- Evaluación: **Listo para pruebas adicionales** (no RC: sin binario msvc ni
+  matriz manual completa). Detalle en `docs/informe-final.md`.
+- Limpieza SALIDA ejecutada al cerrar: residuos `%TEMP%` de esta ejecución
+  borrados; proyecto sano tras la limpieza (git limpio, fmt y test).
+
+## Siguiente tarea exacta
+
 ## Siguiente tarea exacta
 
 ## Siguiente tarea exacta
 
-Fase D — Documentación y Release Candidate: docs y capturas reales de la
-compilación final, validación completa y `build-release.ps1` (registrar el
-error exacto si no enlaza). Cerrar con tag `fase-rc` y limpieza SALIDA.
+Ninguna automática: entrega cerrada en `fase-rc`. Pendiente humano: publicar
+con Build Tools (o decidir publicar el gnu verificado) y ejecutar la matriz
+manual de la sesión 3 (Windows 10, OneDrive real, 100/150 %, teclado/Narrador).
