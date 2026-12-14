@@ -1,4 +1,6 @@
-# Compila los dos ejecutables sin rutas personales y los deja en dist/.
+# Compila el ejecutable GUI sin rutas personales y lo deja en dist/.
+# La CLI es opcional para desarrollo: no forma parte de la distribución
+# estándar (ver README, sección de desarrollo).
 # Uso: powershell -ExecutionPolicy Bypass -File .\build-release.ps1
 
 $ErrorActionPreference = "Stop"
@@ -13,7 +15,6 @@ $target = if ($env:CARGO_TARGET_DIR) {
 } else {
     Join-Path $root "target"
 }
-$cliTarget = Join-Path $target "cli-only"
 
 # CARGO_ENCODED_RUSTFLAGS usa 0x1f como separador: las rutas con espacios no
 # se parten como pasaria con RUSTFLAGS.
@@ -26,8 +27,6 @@ $env:CARGO_ENCODED_RUSTFLAGS = @(
 Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
 
 cargo build --release --target-dir $target
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-cargo build --release --no-default-features --features cli --target-dir $cliTarget
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 New-Item -ItemType Directory -Force (Join-Path $root "dist") | Out-Null
@@ -45,7 +44,6 @@ function Copy-Release($source, $destination) {
 }
 
 Copy-Release (Join-Path $target "release\smart-organizer.exe") (Join-Path $root "dist\Smart Organizer.exe")
-Copy-Release (Join-Path $cliTarget "release\smart-organizer-cli.exe") (Join-Path $root "dist\smart-organizer-cli.exe")
 
 # Firma opcional. Si faltan las variables, el ejecutable se publica sin firmar
 # con un aviso: compilar nunca debe fallar por no tener un certificado a mano.
@@ -85,7 +83,7 @@ if (-not $signtool) {
 } elseif (-not $signing) {
     Write-Warning "Sin SIGN_CERT_THUMBPRINT o SIGN_CERT_PATH + SIGN_CERT_PASSWORD. Los ejecutables quedan sin firmar."
 } else {
-    foreach ($file in @("Smart Organizer.exe", "smart-organizer-cli.exe")) {
+    foreach ($file in @("Smart Organizer.exe")) {
         $path = Join-Path $root "dist\$file"
         try {
             & $signtoolPath @signArgs $path
