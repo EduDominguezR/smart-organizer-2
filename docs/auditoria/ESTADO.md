@@ -213,10 +213,24 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Espacio libre al cerrar: 7,94 GB; RAM libre registrada al inicio:
   6.399 MB de 16.113 MB.
 
+## Autocomprobación — Mejoras Etapa 2: publicación y matriz (2026-12-14)
+
+- `build-release.ps1`: **falla** con `error: linker 'link.exe' not found`,
+  salida 101; hashes de `dist/` idénticos antes/después
+  (`77cf5bb7…`, `8e31eee2…`, `32facba3…`); sin `target/` en el repo.
+- `docs/RELEASE-PENDIENTE.md` con pasos exactos (Build Tools → script →
+  hashes → prueba de exe) y aviso de desfase de `dist/`.
+- `docs/prueba-manual-matriz.md`: 17 escenarios, todos `PENDIENTE`, con
+  pasos y esperado; procedimiento de captura de bandeja incluido.
+- `docs/DATOS-PENDIENTES.md`: TODO localizados por línea en ambos README más
+  firma y titular de `LegalCopyright`.
+- 70 pruebas pasan; `fmt --check` OK; sin cambios de código en esta etapa.
+- Espacio libre al cerrar: ≥7,9 GB; sin procesos propios vivos (verificado
+  por ruta al cerrar la ejecución completa).
+
 ## Siguiente tarea exacta
 
-Etapa 2 de mejoras v6 — Publicación y pruebas manuales (preparación):
-`build-release.ps1` con error exacto, `docs/RELEASE-PENDIENTE.md`, matriz
-manual en `PENDIENTE` y `docs/DATOS-PENDIENTES.md`. Cierre anterior:
-`fase-rc` + optimización; pendiente humano: publicar con Build Tools y la
-matriz manual (Windows 10, OneDrive real, 100/150 %, teclado/Narrador).
+Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
+`docs/auditoria/DECISIONES-PENDIENTES.md` (a–e) y refactors solo con
+equivalencia demostrada. Cierre anterior: publicación pendiente documentada
+y matriz manual en `PENDIENTE`.
