@@ -1,7 +1,7 @@
 # ESTADO — Smart Organizer
 
-Actualizado al terminar `VISUAL-PROPUESTA` (esta sesión). La siguiente tarea
-exacta está al final. No sustituye a `docs/informe-sesion-1.md`/`-2.md`: es el
+Actualizado al arrancar el piloto: propuesta aprobada con decisiones y
+parada por espacio (decisión 8). La siguiente tarea exacta está al final. No sustituye a `docs/informe-sesion-1.md`/`-2.md`: es el
 estado vivo.
 
 ## Hecho
@@ -44,12 +44,39 @@ estado vivo.
 
 ## Aprobaciones
 
-- Propuesta visual: `PENDIENTE`
-- Piloto Inicio: `PENDIENTE`
+- Propuesta visual: `APROBADA` (con decisiones del dueño, abajo).
+- Piloto Inicio: `PENDIENTE` (tarea actual, **bloqueada por espacio**, ver abajo).
+
+Decisiones del dueño para el piloto (sustituyen los «opcional» de la propuesta):
+
+1. Iconos por pestaña en el lateral: sí, con `egui::Painter` (trazo 1,5 px).
+2. Columna derecha de Inicio: eliminar. Una sola columna.
+3. Franja «Preparado para revisar»: sí, con tokens de superficie existentes
+   (sin azul nuevo) y «Vista previa» como acción primaria.
+4. Métricas: solo pendientes de revisión y última organización. Sin espacio
+   movido ni «reglas activas».
+5. Foco: corrección D.2 (anillo con el acento derivado) en esta fase.
+6. Corregir en `DESIGN.md` las 3 discrepancias, con registro de cambios.
+7. Nombres del lateral: proponer en el piloto; cambiarlos solo si no rompen
+   otras pantallas; si dependen de la expansión, documentarlo.
+8. **Antes de compilar: si hay menos de 3 GB libres, parar y avisar.**
+
+### Bloqueo al arrancar el piloto (decisión 8)
+
+Al comprobar el espacio antes de compilar: **1,39 GB libres** en C:
+(< 3 GB). Según la decisión 8, el piloto se detiene aquí sin compilar.
+
+Lo que ocupa nuestro rastro en `%TEMP%`: `so-target` 6,22 GB (caché de
+compilación gnu), `so-target-msvc` 49 MB (intento fallido de la S2) y unos
+50 MB en carpetas de prueba `so-*`. Nada se borró sin orden del dueño.
+Para desbloquear hacen falta ~1,7 GB más libres en C: — por ejemplo liberar
+ficheros propios o autorizar borrar `so-target` asumiendo una reconstrucción
+completa (y ajustada de espacio) en el siguiente arranque.
 
 ## Siguiente tarea exacta
 
-`VISUAL-PILOTO` — solo con la propuesta aprobada: implementar únicamente la
-pantalla Inicio, con capturas antes/después en
+Parada por la decisión 8 (espacio < 3 GB). Al liberarse espacio en C:,
+reanudar `VISUAL-PILOTO` — implementar únicamente la pantalla Inicio con las
+decisiones 1–7 de arriba, capturas antes/después en
 `docs/auditoria/visual-pilot/`, sin tocar el resto de pantallas ni
 `docs/screenshots/`. Al terminar, parar a esperar aprobación de nuevo.
