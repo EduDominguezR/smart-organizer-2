@@ -111,7 +111,7 @@ Exactamente cinco archivos, sin carpetas de prueba ni versiones viejas:
 | `LEEME.txt` | 4.757 | `0ba45bf6…60c0` |
 | `README.txt` | 4.391 | `91fa10f2…5baf2` |
 | `Smart Organizer.exe` | 7.085.056 | `20ff6b78…a5` |
-| `smart-organizer-cli.exe` | 1.860.608 | `f40cd717…92` |
+| `smart-organizer-cli.exe` | 1.856.512 | `f40cd717…92` |
 | `SHA256SUMS.txt` | 333 | (sumas de los anteriores) |
 
 Auditado elemento a elemento: no hay ejecutables de prueba, duplicados,
