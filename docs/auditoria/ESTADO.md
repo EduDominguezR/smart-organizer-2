@@ -125,7 +125,7 @@ completa (y ajustada de espacio) en el siguiente arranque.
   duplicados 2.393 ms, diario 6.000 registros 365 ms — sin regresión frente a
   la sesión 2 (778/950/2.371/366 ms); no se optimizó nada más por falta de
   evidencia.
-- Reposo RC (`docs/rendimiento-rc.md`, `measure.ps1`): visible 0,25 % de
+- Reposo RC (`docs/rendimiento/rendimiento-rc.md`, `measure.ps1`): visible 0,25 % de
   media (máx. 1 %), minimizada 0 %, bandeja+vigilante 0 %, vigilante 0,13 %;
   memorias 96,2/96,4/109,3/11,1 MB.
 - Heredadas verificadas por nombre: `same_size_foreign_destination_is_accepted_as_completed`
@@ -170,7 +170,7 @@ completa (y ajustada de espacio) en el siguiente arranque.
 ## Autocomprobación — Optimización Etapa 3 (2026-12-14)
 
 - 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios.
-- Mediciones con el mismo método (`docs/rendimiento-opt.md`,
+- Mediciones con el mismo método (`docs/rendimiento/rendimiento-opt.md`,
   `scripts/measure.ps1`, banco release): escaneo 787 ms, plan 957 ms,
   duplicados 2.338 ms, diario 368 ms; reposo 0 % en los cuatro estados,
   memorias 96,4/96,3/109,3/11,1 MB. Todo dentro del ruido frente a la Fase C
@@ -195,12 +195,28 @@ completa (y ajustada de espacio) en el siguiente arranque.
   desde la Etapa 3).
 - Espacio libre al cerrar: >7 GB; limpieza SALIDA al terminar el informe.
 
-## Siguiente tarea exacta
+## Autocomprobación — Mejoras Etapa 1: higiene (2026-12-14)
+
+- `.gitattributes` añadido y renormalizado en commit aislado (`bc84079`):
+  `git diff --cached --ignore-cr-at-eol` vacío salvo el propio archivo
+  (ningún contenido cambió).
+- `ESTADO.md`: un solo encabezado «Siguiente tarea exacta» (antes 3
+  repetidos), historial de autocomprobaciones intacto.
+- Los 14 `docs/rendimiento-*` viven en `docs/rendimiento/` con índice
+  `README.md` (vigente: `rendimiento-opt`); enlaces actualizados en README,
+  informes, checklist, `ESTADO.md` y destino por defecto de
+  `scripts/measure.ps1`. Ninguna medición eliminada.
+- `CHANGELOG.md` creado solo con hechos de `git log`/tags; versión 0.1.0 sin
+  publicar. Enlaces internos: 60 comprobados, 0 rotos (capturadas las dos
+  pantallas que faltaban: `inicio-vacio.es.png`, `ajustes-apariencia.es.png`).
+- 70 pruebas pasan (sin cambios de código en esta etapa); `fmt --check` OK.
+- Espacio libre al cerrar: 7,94 GB; RAM libre registrada al inicio:
+  6.399 MB de 16.113 MB.
 
 ## Siguiente tarea exacta
 
-## Siguiente tarea exacta
-
-Ninguna automática: entrega cerrada en `fase-rc`. Pendiente humano: publicar
-con Build Tools (o decidir publicar el gnu verificado) y ejecutar la matriz
-manual de la sesión 3 (Windows 10, OneDrive real, 100/150 %, teclado/Narrador).
+Etapa 2 de mejoras v6 — Publicación y pruebas manuales (preparación):
+`build-release.ps1` con error exacto, `docs/RELEASE-PENDIENTE.md`, matriz
+manual en `PENDIENTE` y `docs/DATOS-PENDIENTES.md`. Cierre anterior:
+`fase-rc` + optimización; pendiente humano: publicar con Build Tools y la
+matriz manual (Windows 10, OneDrive real, 100/150 %, teclado/Narrador).

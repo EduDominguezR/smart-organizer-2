@@ -46,7 +46,7 @@ de documentación.
 
 Método: `scripts/measure.ps1` (60 muestras por segundo y estado) y el banco
 `examples/bench.rs` en release (4.000 archivos, 6.000 registros). Detalle en
-`docs/rendimiento-sesion2-antes.md`, `-despues.md` y sus CSV.
+`docs/rendimiento/rendimiento-sesion2-antes.md`, `-despues.md` y sus CSV.
 
 | Estado | CPU media | Memoria media |
 | --- | ---: | ---: |

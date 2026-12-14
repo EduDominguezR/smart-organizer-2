@@ -231,7 +231,7 @@ La primera tabla es histórica (versión anterior de 6.545.920 bytes) y se conse
 para comparar. La tabla siguiente sí mide la versión actual: se tomó el
 14/12/2026 sobre el ejecutable de 7.091.200 bytes compilado tras la evolución
 visual (piloto y expansión). El detalle por segundo está en
-[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md).
+[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md).
 
 Medido en Windows 11, 1920x1080 al 125 %, en `DESKTOP-9U3MDFQ`. La CPU es el
 porcentaje medio de un núcleo lógico; la memoria es el conjunto de trabajo. Cada
@@ -247,7 +247,7 @@ terminar el arranque y el primer repintado.
 | Vigilante solo (`--watch`) | 0,35 % | 10,4 MB | 0,00 % | 10,6 MB |
 
 Mediciones de la versión actual (RC, 14/12/2026;
-[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md)):
+[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md)):
 
 | Estado | CPU % | Memoria MB | Equipo | Versión de Windows | Fecha |
 | --- | ---: | ---: | --- | --- | --- |

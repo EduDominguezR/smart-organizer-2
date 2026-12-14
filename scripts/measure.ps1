@@ -20,7 +20,7 @@ Set-Location $root
 
 $source = (Resolve-Path $Exe).Path
 if (-not $Out) {
-    $Out = Join-Path $root "docs\rendimiento-$Label.md"
+    $Out = Join-Path $root "docs\rendimiento\rendimiento-$Label.md"
 }
 New-Item -ItemType Directory -Force (Split-Path -Parent $Out) | Out-Null
 

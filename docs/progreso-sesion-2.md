@@ -7,7 +7,7 @@ Estado por fase. Se actualiza al terminar cada una.
 - `git init` y commit `0f95ccf` con el estado de la Sesión 1 (sin historial
   previo en el zip).
 - Medición «antes» con los binarios de la Sesión 1:
-  `docs/rendimiento-sesion2-antes.md` (release gnu, 7.084.544 bytes).
+  `docs/rendimiento/rendimiento-sesion2-antes.md` (release gnu, 7.084.544 bytes).
 - Equipo: Windows 11, `DESKTOP-9U3MDFQ`, i5-1145G7, 1920x1080 al 125 %.
 
 ## Fase 3 — Rendimiento

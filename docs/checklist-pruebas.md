@@ -1,8 +1,8 @@
 # Checklist de pruebas y mediciones
 
 Medido en el candidato RC (14/12/2026) con `scripts/measure.ps1`; detalle en
-[`rendimiento-rc.md`](rendimiento-rc.md). La sesión 2 midió 0,00 %/97,0 MB en
-visible el 13/12/2026 ([`rendimiento-sesion2-despues.md`](rendimiento-sesion2-despues.md)).
+[`rendimiento-rc.md`](rendimiento/rendimiento-rc.md). La sesión 2 midió 0,00 %/97,0 MB en
+visible el 13/12/2026 ([`rendimiento-sesion2-despues.md`](rendimiento/rendimiento-sesion2-despues.md)).
 
 | Estado | CPU % | Memoria MB | Equipo | Versión de Windows | Fecha |
 | --- | ---: | ---: | --- | --- | --- |

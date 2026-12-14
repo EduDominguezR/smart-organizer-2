@@ -10,7 +10,7 @@ La versión actual cambia a `panic = "unwind"`, añade recuperación del diario 
 reinicio supervisado, y ocupa 7.063.040 bytes (compilación anterior de
 publicación). La sesión 2 midió la versión actual el 13/12/2026 con el
 ejecutable gnu de 7.086.592 bytes: las cifras están en la sección siguiente y
-en [`rendimiento-sesion2-despues.md`](rendimiento-sesion2-despues.md). Las
+en [`rendimiento-sesion2-despues.md`](rendimiento/rendimiento-sesion2-despues.md). Las
 tablas históricas de más abajo no son de la versión actual.
 
 ## Versión actual (sesión 2, 13/12/2026)
@@ -63,7 +63,7 @@ El estado «antes» es la versión de referencia de 7.941.632 bytes. El estado
 
 Los máximos de la versión final anterior fueron 0 % en la GUI visible y en el
 vigilante solo, y 1 % en la bandeja con el vigilante. El detalle por segundo está en
-`rendimiento-antes-muestras.csv` y `rendimiento-final-muestras.csv`.
+`rendimiento/rendimiento-antes-muestras.csv` y `rendimiento/rendimiento-final-muestras.csv`.
 
 La GUI visible y minimizada quedan por debajo del 1 % que muestra el Administrador
 de tareas; las diferencias de centésimas con la referencia entran dentro del

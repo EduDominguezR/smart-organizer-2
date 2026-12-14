@@ -53,7 +53,7 @@ Método: `examples/bench.rs` (4.000 archivos, 6.000 registros) y
 | Bandeja + vigilante | 0 % / 109,3 MB | 0 % / 109,3 MB |
 | Vigilante solo | 0,13 % / 11,1 MB | 0 % / 11,1 MB |
 
-Detalle en `docs/rendimiento-rc.md` (antes) y `docs/rendimiento-opt.md`
+Detalle en `docs/rendimiento/rendimiento-rc.md` (antes) y `docs/rendimiento/rendimiento-opt.md`
 (después), con CSV de muestras. Diferencias dentro del ruido de ±2 % del
 banco y de 1 muestra/s en reposo. **Optimizaciones revertidas/descartadas:**
 reusar el hash parcial como completo en archivos ≤64 KiB
@@ -79,7 +79,7 @@ justificó.
 | `src/ui/mod.rs` | −`last_run_label`; +`folder_name` y sus usos | `0ace1d0`, `d72ecec` |
 | `src/ui/organizar.rs`, `src/ui/ajustes.rs` | Usan `folder_name` | `d72ecec` |
 | `docs/auditoria/OPTIMIZACION-INVENTARIO.md` | Inventario Etapa 1 | `92310e2` |
-| `docs/rendimiento-opt.md` + CSV | Medición Etapa 3 | `2af1084` |
+| `docs/rendimiento/rendimiento-opt.md` + CSV | Medición Etapa 3 | `2af1084` |
 | `docs/auditoria/ESTADO.md` | Autocomprobaciones por etapa | varios |
 | `docs/informe-optimizacion.md` | Este informe | cierre |
 

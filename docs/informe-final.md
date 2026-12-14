@@ -42,7 +42,7 @@ Método: `scripts/measure.ps1` (60 muestras/estado) y `examples/bench.rs`
 | Duplicados (400 pares) | 2.371 ms | 2.393 ms |
 | Diario 6.000 registros | 366 ms | 365 ms |
 
-Detalle RC en `docs/rendimiento-rc.md` y su CSV. Las diferencias de centésimas
+Detalle RC en `docs/rendimiento/rendimiento-rc.md` y su CSV. Las diferencias de centésimas
 están dentro del ruido de 1 muestra/segundo; no había regresión que optimizar
 y no se añadió ninguna optimización en esta ejecución. Sin repintado continuo
 en reposo: ningún temporizador nuevo.
@@ -108,7 +108,7 @@ Evidencia del piloto (antes/después) en `docs/auditoria/visual-pilot/`.
   `visual-pilot/`. Commit `1ef28a2`, tag `fase-piloto`.
 - Expansión: `src/ui/historial.rs`, `src/ui/organizar.rs`, `src/ui/ajustes.rs`,
   `DESIGN.md`, `ESTADO.md`. Commit `1217503`, tag `fase-expansion`.
-- Rendimiento/calidad: `docs/rendimiento-rc.md` + CSV de muestras, `ESTADO.md`.
+- Rendimiento/calidad: `docs/rendimiento/rendimiento-rc.md` + CSV de muestras, `ESTADO.md`.
   Commit `1138c5e`, tag `fase-s2`.
 - RC: `README.es.md`, `README.md`, `docs/rendimiento.md`,
   `docs/checklist-pruebas.md`, `docs/screenshots/*`, este informe y `ESTADO.md`.

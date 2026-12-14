@@ -224,7 +224,7 @@ The first table is historical (the previous 6,545,920-byte build) and is kept
 for comparison. The next table does measure the current build: it was taken on
 2026-12-14 with the 7,091,200-byte executable compiled after the visual
 evolution (pilot and expansion). The per-second detail is in
-[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md).
+[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md).
 
 Measured on Windows 11, 1920x1080 at 125% scaling, on `DESKTOP-9U3MDFQ`.
 CPU is the average percentage of one logical core; memory is the working set.
@@ -240,7 +240,7 @@ the first repaint finish.
 | Watcher only (`--watch`) | 0.35 % | 10.4 MB | 0.00 % | 10.6 MB |
 
 Measurements of the current build (RC, 2026-12-14;
-[`docs/rendimiento-rc.md`](docs/rendimiento-rc.md)):
+[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md)):
 
 | State | CPU % | Memory MB | Computer | Windows version | Date |
 | --- | ---: | ---: | --- | --- | --- |
