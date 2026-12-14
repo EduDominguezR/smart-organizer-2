@@ -322,7 +322,15 @@ fn walk(
                     continue;
                 }
 
-                stack.push((path, depth + 1));
+                // La comprobacion de que la carpeta sigue dentro de la raiz se
+                // hace una vez por carpeta, no una por archivo: una union o
+                // enlace que apunte fuera se descarta aqui.
+                match dunce::canonicalize(&path) {
+                    Ok(canonical) if canonical.starts_with(root) => {
+                        stack.push((canonical, depth + 1));
+                    }
+                    _ => continue,
+                }
                 continue;
             }
 
@@ -337,10 +345,6 @@ fn walk(
             let Some(candidate) = inspect(&path, root, &name, rules) else {
                 continue;
             };
-
-            if !inside_root(&candidate.path, root) {
-                continue;
-            }
 
             if seen.insert(candidate.path.clone()) {
                 out.push(candidate);
@@ -438,5 +442,44 @@ pub fn is_too_recent(candidate: &Candidate, minutes: u64) -> bool {
         Ok(age) => age < guard,
         // Un archivo con fecha futura (reloj movido) se trata como reciente.
         Err(_) => true,
+    }
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+    use crate::config::Root;
+    use std::process::Command;
+
+    /// Un enlace de carpeta que sale de la raiz no se recorre. La
+    /// optimizacion de la Fase 3 canoniza directorios, no cada archivo; esta
+    /// prueba fija que ese atajo no abre la puerta a carpetas de fuera.
+    #[test]
+    fn a_folder_junction_outside_the_root_is_not_scanned() {
+        let root_dir = tempfile::tempdir().expect("raiz");
+        let outside = tempfile::tempdir().expect("fuera");
+        fs::write(outside.path().join("secreto.txt"), b"fuera").expect("archivo");
+        let link = root_dir.path().join("atajo");
+        let created = Command::new("cmd")
+            .args(["/c", "mklink", "/J"])
+            .arg(&link)
+            .arg(outside.path())
+            .output()
+            .map(|output| output.status.success())
+            .unwrap_or(false);
+        if !created {
+            eprintln!("mklink /J no disponible; prueba omitida");
+            return;
+        }
+
+        fs::write(root_dir.path().join("propio.txt"), b"dentro").expect("archivo");
+        let settings = Settings {
+            roots: vec![Root::new(root_dir.path().to_path_buf())],
+            ..Settings::default()
+        };
+        let candidates = scan_root(&settings, root_dir.path()).expect("escaneo");
+        let names: Vec<&str> = candidates.iter().map(|item| item.name.as_str()).collect();
+        assert!(names.contains(&"propio.txt"));
+        assert!(!names.contains(&"secreto.txt"), "escaneo salio de la raiz");
     }
 }
