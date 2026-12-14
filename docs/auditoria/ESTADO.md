@@ -154,6 +154,19 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Limpieza SALIDA ejecutada al cerrar: residuos `%TEMP%` de esta ejecución
   borrados; proyecto sano tras la limpieza (git limpio, fmt y test).
 
+## Autocomprobación — Optimización Etapa 1+2 (2026-12-14)
+
+- Inventario en `docs/auditoria/OPTIMIZACION-INVENTARIO.md` (D1–D3, M1–M4,
+  C1–C4, R1–R4) antes de tocar código. Commit `92310e2`.
+- 70 pruebas pasan tras cada commit; `fmt --check` y `clippy -D warnings`
+  limpios. Commits: muertos (`0ace1d0`, −31 líneas) y `folder_name`
+  (`d72ecec`, −9 neto).
+- Sin cambios de comportamiento: las eliminaciones eran símbolos sin usos
+  (búsqueda en todo el repo, 0 referencias fuera de la definición) y
+  `folder_name` es la misma expresión en un solo sitio.
+- Sin dependencias nuevas ni retiradas (las 18 tienen uso demostrado).
+- Espacio libre al cerrar la Etapa 2: >7 GB (sin limpieza de fase).
+
 ## Siguiente tarea exacta
 
 ## Siguiente tarea exacta
