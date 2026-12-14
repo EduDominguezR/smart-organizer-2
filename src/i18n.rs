@@ -44,6 +44,7 @@ pub enum Key {
     Watching,
     LastOrganizeNever,
     LastOrganize,
+    PendingReview,
     Scanning,
     RecentActivity,
     SeeAll,
@@ -500,6 +501,7 @@ pub const ALL_KEYS: &[Key] = &[
     Key::Watching,
     Key::LastOrganizeNever,
     Key::LastOrganize,
+    Key::PendingReview,
     Key::Scanning,
     Key::RecentActivity,
     Key::SeeAll,
@@ -941,8 +943,8 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::TabHome) => "Home",
         (Lang::Es, K::TabPreview) => "Vista previa",
         (Lang::En, K::TabPreview) => "Preview",
-        (Lang::Es, K::TabOrganize) => "Organizar",
-        (Lang::En, K::TabOrganize) => "Organize",
+        (Lang::Es, K::TabOrganize) => "Reglas especiales",
+        (Lang::En, K::TabOrganize) => "Special rules",
         (Lang::Es, K::TabHistory) => "Historial",
         (Lang::En, K::TabHistory) => "History",
         (Lang::Es, K::TabSettings) => "Ajustes",
@@ -981,6 +983,8 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::LastOrganizeNever) => "Nothing organized yet",
         (Lang::Es, K::LastOrganize) => "Última organización",
         (Lang::En, K::LastOrganize) => "Last organized",
+        (Lang::Es, K::PendingReview) => "Pendientes de revisión",
+        (Lang::En, K::PendingReview) => "Pending review",
         (Lang::Es, K::Scanning) => "Escaneando",
         (Lang::En, K::Scanning) => "Scanning",
         (Lang::Es, K::RecentActivity) => "Actividad reciente",
@@ -1076,10 +1080,10 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::Es, K::AdvancedMode) => "Modo avanzado",
         (Lang::En, K::AdvancedMode) => "Advanced mode",
         (Lang::Es, K::AdvancedHint) => {
-            "Muestra Organizar y las reglas especiales. El modo Sencillo deja Inicio, Vista previa, Historial y Ajustes."
+            "Muestra Reglas especiales. El modo Sencillo deja Inicio, Vista previa, Historial y Ajustes."
         }
         (Lang::En, K::AdvancedHint) => {
-            "Shows Organize and special rules. Simple mode keeps Home, Preview, History and Settings."
+            "Shows Special rules. Simple mode keeps Home, Preview, History and Settings."
         }
         (Lang::Es, K::SilenceBar) => "Modo silencioso",
         (Lang::En, K::SilenceBar) => "Silent mode",
@@ -2536,6 +2540,18 @@ pub fn files_label(lang: Lang, files: usize) -> String {
         Lang::Es => format!("{files} archivos"),
         Lang::En if files == 1 => "1 file".to_string(),
         Lang::En => format!("{files} files"),
+    }
+}
+
+/// Destinos de un lote en una línea: la lista si son pocos; si no, el conteo.
+/// El detalle completo se consulta en Historial o en el tooltip de la fila.
+pub fn destinations_summary(lang: Lang, destinations: &[String]) -> String {
+    if destinations.len() <= 2 {
+        return destinations.join(", ");
+    }
+    match lang {
+        Lang::Es => format!("{} destinos", destinations.len()),
+        Lang::En => format!("{} destinations", destinations.len()),
     }
 }
 

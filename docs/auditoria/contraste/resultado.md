@@ -11,7 +11,6 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | --- | --- | --- | --- | --- | ---: | ---: |
 | oscuro | morado | relleno/fondo (componente) | #6d28d9 | #171717 | 2.52 | 3.0 |
 | oscuro | morado | relleno/superficie (componente) | #6d28d9 | #1f1f1f | 2.32 | 3.0 |
-| oscuro | morado | foco=relleno/fondo | #6d28d9 | #171717 | 2.52 | 3.0 |
 | concepto | - | subtle #777/fondo | #777777 | #171717 | 4.00 | 4.5 |
 | concepto | - | subtle #777/superficie | #777777 | #1f1f1f | 3.68 | 4.5 |
 | concepto | - | separador #606060/fondo | #606060 | #171717 | 2.85 | 4.5 |
@@ -38,7 +37,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | oscuro | azul | sobre-acento/relleno | #ffffff | #2563eb | texto | 5.17 | OK |
 | oscuro | azul | relleno/fondo (componente) | #2563eb | #171717 | componente | 3.47 | OK |
 | oscuro | azul | relleno/superficie (componente) | #2563eb | #1f1f1f | componente | 3.19 | OK |
-| oscuro | azul | foco=relleno/fondo | #2563eb | #171717 | componente | 3.47 | OK |
+| oscuro | azul | foco=acento-derivado/fondo | #5c8af0 | #171717 | componente | 5.42 | OK |
+| oscuro | azul | foco=acento-derivado/superficie | #5c8af0 | #1f1f1f | componente | 4.98 | OK |
+| oscuro | azul | borde-primario/fondo | #5c8af0 | #171717 | componente | 5.42 | OK |
 | oscuro | verde | texto/fondo | #e8e8e8 | #171717 | texto | 14.63 | OK |
 | oscuro | verde | texto/superficie | #e8e8e8 | #1f1f1f | texto | 13.45 | OK |
 | oscuro | verde | texto/superficie-alt | #e8e8e8 | #262626 | texto | 12.35 | OK |
@@ -55,7 +56,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | oscuro | verde | sobre-acento/relleno | #ffffff | #15803d | texto | 5.02 | OK |
 | oscuro | verde | relleno/fondo (componente) | #15803d | #171717 | componente | 3.57 | OK |
 | oscuro | verde | relleno/superficie (componente) | #15803d | #1f1f1f | componente | 3.29 | OK |
-| oscuro | verde | foco=relleno/fondo | #15803d | #171717 | componente | 3.57 | OK |
+| oscuro | verde | foco=acento-derivado/fondo | #50a06e | #171717 | componente | 5.63 | OK |
+| oscuro | verde | foco=acento-derivado/superficie | #50a06e | #1f1f1f | componente | 5.18 | OK |
+| oscuro | verde | borde-primario/fondo | #50a06e | #171717 | componente | 5.63 | OK |
 | oscuro | morado | texto/fondo | #e8e8e8 | #171717 | texto | 14.63 | OK |
 | oscuro | morado | texto/superficie | #e8e8e8 | #1f1f1f | texto | 13.45 | OK |
 | oscuro | morado | texto/superficie-alt | #e8e8e8 | #262626 | texto | 12.35 | OK |
@@ -72,7 +75,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | oscuro | morado | sobre-acento/relleno | #ffffff | #6d28d9 | texto | 7.10 | OK |
 | oscuro | morado | relleno/fondo (componente) | #6d28d9 | #171717 | componente | 2.52 | FALLO |
 | oscuro | morado | relleno/superficie (componente) | #6d28d9 | #1f1f1f | componente | 2.32 | FALLO |
-| oscuro | morado | foco=relleno/fondo | #6d28d9 | #171717 | componente | 2.52 | FALLO |
+| oscuro | morado | foco=acento-derivado/fondo | #a77ee8 | #171717 | componente | 5.80 | OK |
+| oscuro | morado | foco=acento-derivado/superficie | #a77ee8 | #1f1f1f | componente | 5.33 | OK |
+| oscuro | morado | borde-primario/fondo | #a77ee8 | #171717 | componente | 5.80 | OK |
 | oscuro | ambar | texto/fondo | #e8e8e8 | #171717 | texto | 14.63 | OK |
 | oscuro | ambar | texto/superficie | #e8e8e8 | #1f1f1f | texto | 13.45 | OK |
 | oscuro | ambar | texto/superficie-alt | #e8e8e8 | #262626 | texto | 12.35 | OK |
@@ -89,7 +94,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | oscuro | ambar | sobre-acento/relleno | #ffffff | #b45309 | texto | 5.02 | OK |
 | oscuro | ambar | relleno/fondo (componente) | #b45309 | #171717 | componente | 3.57 | OK |
 | oscuro | ambar | relleno/superficie (componente) | #b45309 | #1f1f1f | componente | 3.28 | OK |
-| oscuro | ambar | foco=relleno/fondo | #b45309 | #171717 | componente | 3.57 | OK |
+| oscuro | ambar | foco=acento-derivado/fondo | #c77e46 | #171717 | componente | 5.55 | OK |
+| oscuro | ambar | foco=acento-derivado/superficie | #c77e46 | #1f1f1f | componente | 5.10 | OK |
+| oscuro | ambar | borde-primario/fondo | #c77e46 | #171717 | componente | 5.55 | OK |
 | oscuro | - | borde-control/fondo | #8a8a8a | #171717 | componente | 5.19 | OK |
 | oscuro | - | borde-control/superficie | #8a8a8a | #1f1f1f | componente | 4.77 | OK |
 | oscuro | - | hairline/superficie (decorativo) | #333333 | #1f1f1f | decorativo | 1.30 | n/a |
@@ -109,7 +116,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | claro | azul | sobre-acento/relleno | #ffffff | #2563eb | texto | 5.17 | OK |
 | claro | azul | relleno/fondo (componente) | #2563eb | #f7f7f8 | componente | 4.83 | OK |
 | claro | azul | relleno/superficie (componente) | #2563eb | #ffffff | componente | 5.17 | OK |
-| claro | azul | foco=relleno/fondo | #2563eb | #f7f7f8 | componente | 4.83 | OK |
+| claro | azul | foco=acento-derivado/fondo | #2563eb | #f7f7f8 | componente | 4.83 | OK |
+| claro | azul | foco=acento-derivado/superficie | #2563eb | #ffffff | componente | 5.17 | OK |
+| claro | azul | borde-primario/fondo | #2563eb | #f7f7f8 | componente | 4.83 | OK |
 | claro | verde | texto/fondo | #171717 | #f7f7f8 | texto | 16.75 | OK |
 | claro | verde | texto/superficie | #171717 | #ffffff | texto | 17.93 | OK |
 | claro | verde | texto/superficie-alt | #171717 | #efeff1 | texto | 15.61 | OK |
@@ -126,7 +135,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | claro | verde | sobre-acento/relleno | #ffffff | #15803d | texto | 5.02 | OK |
 | claro | verde | relleno/fondo (componente) | #15803d | #f7f7f8 | componente | 4.68 | OK |
 | claro | verde | relleno/superficie (componente) | #15803d | #ffffff | componente | 5.02 | OK |
-| claro | verde | foco=relleno/fondo | #15803d | #f7f7f8 | componente | 4.68 | OK |
+| claro | verde | foco=acento-derivado/fondo | #147a3a | #f7f7f8 | componente | 5.06 | OK |
+| claro | verde | foco=acento-derivado/superficie | #147a3a | #ffffff | componente | 5.42 | OK |
+| claro | verde | borde-primario/fondo | #147a3a | #f7f7f8 | componente | 5.06 | OK |
 | claro | morado | texto/fondo | #171717 | #f7f7f8 | texto | 16.75 | OK |
 | claro | morado | texto/superficie | #171717 | #ffffff | texto | 17.93 | OK |
 | claro | morado | texto/superficie-alt | #171717 | #efeff1 | texto | 15.61 | OK |
@@ -143,7 +154,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | claro | morado | sobre-acento/relleno | #ffffff | #6d28d9 | texto | 7.10 | OK |
 | claro | morado | relleno/fondo (componente) | #6d28d9 | #f7f7f8 | componente | 6.64 | OK |
 | claro | morado | relleno/superficie (componente) | #6d28d9 | #ffffff | componente | 7.10 | OK |
-| claro | morado | foco=relleno/fondo | #6d28d9 | #f7f7f8 | componente | 6.64 | OK |
+| claro | morado | foco=acento-derivado/fondo | #6d28d9 | #f7f7f8 | componente | 6.64 | OK |
+| claro | morado | foco=acento-derivado/superficie | #6d28d9 | #ffffff | componente | 7.10 | OK |
+| claro | morado | borde-primario/fondo | #6d28d9 | #f7f7f8 | componente | 6.64 | OK |
 | claro | ambar | texto/fondo | #171717 | #f7f7f8 | texto | 16.75 | OK |
 | claro | ambar | texto/superficie | #171717 | #ffffff | texto | 17.93 | OK |
 | claro | ambar | texto/superficie-alt | #171717 | #efeff1 | texto | 15.61 | OK |
@@ -160,7 +173,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 | claro | ambar | sobre-acento/relleno | #ffffff | #b45309 | texto | 5.02 | OK |
 | claro | ambar | relleno/fondo (componente) | #b45309 | #f7f7f8 | componente | 4.69 | OK |
 | claro | ambar | relleno/superficie (componente) | #b45309 | #ffffff | componente | 5.02 | OK |
-| claro | ambar | foco=relleno/fondo | #b45309 | #f7f7f8 | componente | 4.69 | OK |
+| claro | ambar | foco=acento-derivado/fondo | #ab4f09 | #f7f7f8 | componente | 5.09 | OK |
+| claro | ambar | foco=acento-derivado/superficie | #ab4f09 | #ffffff | componente | 5.45 | OK |
+| claro | ambar | borde-primario/fondo | #ab4f09 | #f7f7f8 | componente | 5.09 | OK |
 | claro | - | borde-control/fondo | #737373 | #f7f7f8 | componente | 4.43 | OK |
 | claro | - | borde-control/superficie | #737373 | #ffffff | componente | 4.74 | OK |
 | claro | - | hairline/superficie (decorativo) | #e5e5e5 | #ffffff | decorativo | 1.26 | n/a |
@@ -181,5 +196,9 @@ Gris terciario propuesto: oscuro `#888888`, claro `#757575` (mínimo que supera 
 
 Nota: `hairline` es un separador decorativo (borde al 19 % sobre la
 superficie); no lleva información por sí solo y queda exento de umbral.
-El foco de teclado en código es el relleno del acento (`focus = accent`);
-se mide como componente 3:1 contra fondo y superficie.
+El foco de teclado es el tono derivado del acento (correccion D.2:
+el relleno morado en oscuro no llegaba a 3:1); se mide como
+componente contra fondo y superficie. El borde de 1 px del boton
+primario usa ese mismo tono; los pares relleno/fondo se conservan
+como informacion (el relleno no es el unico identificador: hay
+texto encima y borde derivado).

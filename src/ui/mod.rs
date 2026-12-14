@@ -1869,8 +1869,21 @@ impl App {
             .show(ui, |ui| {
                 ui.vertical(|ui| {
                     for tab in self.visible_tabs() {
-                        if widgets::nav_entry(ui, &palette, tab.label(self.lang), self.tab == tab)
-                            .clicked()
+                        let icon = match tab {
+                            Tab::Inicio => widgets::TabIcon::Home,
+                            Tab::Vista => widgets::TabIcon::Preview,
+                            Tab::Historial => widgets::TabIcon::History,
+                            Tab::Organizar => widgets::TabIcon::Rules,
+                            Tab::Ajustes => widgets::TabIcon::Settings,
+                        };
+                        if widgets::nav_entry(
+                            ui,
+                            &palette,
+                            tab.label(self.lang),
+                            self.tab == tab,
+                            Some(icon),
+                        )
+                        .clicked()
                         {
                             self.tab = tab;
                         }

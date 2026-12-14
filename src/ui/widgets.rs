@@ -219,8 +219,11 @@ pub fn small_muted(ui: &mut Ui, palette: &Palette, text: &str) {
 }
 
 pub fn accent_button(ui: &mut Ui, palette: &Palette, text: &str) -> egui::Response {
+    // Borde de 1 px con el tono derivado: el limite del boton se identifica
+    // a >= 3:1 incluso con el morado en oscuro (su relleno solo da 2,52:1).
     let button = egui::Button::new(RichText::new(text).color(palette.on_accent).strong())
         .fill(palette.accent)
+        .stroke(Stroke::new(1.0, palette.accent_text))
         .corner_radius(CornerRadius::same(6))
         .min_size(egui::vec2(0.0, 36.0));
     ui.add(button)
@@ -468,23 +471,60 @@ pub fn menu_button(ui: &mut Ui, palette: &Palette) -> egui::Response {
 
 /// Entrada de navegacion lateral: sin borde cuando esta inactiva, relleno y
 /// barra de acento cuando esta activa. El foco de teclado tambien se ve.
-pub fn nav_entry(ui: &mut Ui, palette: &Palette, text: &str, selected: bool) -> egui::Response {
+/// Con icono, se dibuja a la izquierda del texto (trazo 1,5 px, sin fuente).
+pub fn nav_entry(
+    ui: &mut Ui,
+    palette: &Palette,
+    text: &str,
+    selected: bool,
+    icon: Option<TabIcon>,
+) -> egui::Response {
     let width = ui.available_width();
-    let response = ui.add_sized(
-        egui::vec2(width, 36.0),
-        egui::Button::new(RichText::new(text).size(13.0).color(if selected {
+    let response = if let Some(icon) = icon {
+        let (rect, response) = ui.allocate_exact_size(egui::vec2(width, 36.0), Sense::click());
+        if selected {
+            ui.painter()
+                .rect_filled(rect, CornerRadius::same(4), palette.tint(palette.accent));
+        } else if response.hovered() {
+            ui.painter()
+                .rect_filled(rect, CornerRadius::same(4), palette.surface_alt);
+        }
+        let color = if selected {
             palette.text
         } else {
             palette.muted
-        }))
-        .fill(if selected {
-            palette.tint(palette.accent)
-        } else {
-            Color32::TRANSPARENT
-        })
-        .stroke(Stroke::NONE)
-        .corner_radius(CornerRadius::same(4)),
-    );
+        };
+        tab_icon(
+            ui.painter(),
+            Rect::from_min_size(rect.min + egui::vec2(10.0, 9.0), egui::vec2(18.0, 18.0)),
+            icon,
+            color,
+        );
+        ui.painter().text(
+            rect.min + egui::vec2(38.0, 18.0),
+            Align2::LEFT_CENTER,
+            text,
+            FontId::proportional(13.0),
+            color,
+        );
+        response
+    } else {
+        ui.add_sized(
+            egui::vec2(width, 36.0),
+            egui::Button::new(RichText::new(text).size(13.0).color(if selected {
+                palette.text
+            } else {
+                palette.muted
+            }))
+            .fill(if selected {
+                palette.tint(palette.accent)
+            } else {
+                Color32::TRANSPARENT
+            })
+            .stroke(Stroke::NONE)
+            .corner_radius(CornerRadius::same(4)),
+        )
+    };
 
     if selected {
         let bar = Rect::from_min_size(
@@ -498,12 +538,77 @@ pub fn nav_entry(ui: &mut Ui, palette: &Palette, text: &str, selected: bool) -> 
         ui.painter().rect_stroke(
             response.rect.shrink(1.0),
             CornerRadius::same(4),
-            Stroke::new(1.0, palette.accent),
+            Stroke::new(2.0, palette.focus),
             egui::StrokeKind::Inside,
         );
     }
 
     response.on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+/// Glifo de cada pestaña principal, dibujado con trazo de 1,5 px.
+#[derive(Clone, Copy)]
+pub enum TabIcon {
+    Home,
+    Preview,
+    History,
+    Rules,
+    Settings,
+}
+
+fn tab_icon(painter: &egui::Painter, rect: Rect, icon: TabIcon, color: Color32) {
+    let stroke = Stroke::new(1.5, color);
+    let at = |x: f32, y: f32| rect.min + egui::vec2(x, y);
+    match icon {
+        TabIcon::Home => {
+            painter.line_segment([at(2.0, 8.0), at(9.0, 2.0)], stroke);
+            painter.line_segment([at(9.0, 2.0), at(16.0, 8.0)], stroke);
+            painter.line_segment([at(4.0, 7.0), at(4.0, 16.0)], stroke);
+            painter.line_segment([at(14.0, 7.0), at(14.0, 16.0)], stroke);
+            painter.line_segment([at(4.0, 16.0), at(14.0, 16.0)], stroke);
+            painter.line_segment([at(7.5, 16.0), at(7.5, 11.0)], stroke);
+            painter.line_segment([at(7.5, 11.0), at(10.5, 11.0)], stroke);
+            painter.line_segment([at(10.5, 11.0), at(10.5, 16.0)], stroke);
+        }
+        TabIcon::Preview => {
+            painter.rect_stroke(
+                Rect::from_min_size(at(2.0, 3.0), egui::vec2(14.0, 12.0)),
+                CornerRadius::same(2),
+                stroke,
+                egui::StrokeKind::Inside,
+            );
+            painter.line_segment([at(5.0, 7.0), at(13.0, 7.0)], stroke);
+            painter.line_segment([at(5.0, 10.0), at(11.0, 10.0)], stroke);
+            painter.line_segment([at(5.0, 13.0), at(9.0, 13.0)], stroke);
+        }
+        TabIcon::History => {
+            painter.circle_stroke(rect.center(), 7.0, stroke);
+            painter.line_segment([rect.center(), at(9.0, 5.0)], stroke);
+            painter.line_segment([rect.center(), at(12.0, 9.0)], stroke);
+            painter.line_segment([at(13.0, 1.0), at(16.5, 1.0)], stroke);
+            painter.line_segment([at(16.5, 1.0), at(16.5, 4.5)], stroke);
+        }
+        TabIcon::Rules => {
+            for (y, dot_x) in [(4.0, 11.0), (9.0, 6.0), (14.0, 12.0)] {
+                painter.line_segment([at(2.0, y), at(16.0, y)], stroke);
+                painter.circle_filled(at(dot_x, y), 2.2, color);
+            }
+        }
+        TabIcon::Settings => {
+            painter.circle_stroke(rect.center(), 3.0, stroke);
+            for i in 0..6 {
+                let angle = i as f32 * std::f32::consts::TAU / 6.0;
+                let (dx, dy) = (angle.cos(), angle.sin());
+                painter.line_segment(
+                    [
+                        rect.center() + egui::vec2(dx * 4.5, dy * 4.5),
+                        rect.center() + egui::vec2(dx * 7.5, dy * 7.5),
+                    ],
+                    stroke,
+                );
+            }
+        }
+    }
 }
 
 /// Confirmacion modal. Devuelve Some(true) si se confirma, Some(false) si se

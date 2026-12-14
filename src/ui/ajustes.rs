@@ -47,6 +47,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                         &palette,
                         i18n::t(app.lang, key),
                         app.section == section,
+                        None,
                     )
                     .clicked()
                     {

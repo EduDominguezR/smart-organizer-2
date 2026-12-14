@@ -100,7 +100,11 @@ for tname, t in THEMES.items():
         check(tname, aname, "sobre-acento/relleno", onacc, ahex, "texto")
         check(tname, aname, "relleno/fondo (componente)", ahex, t["bg"], "componente")
         check(tname, aname, "relleno/superficie (componente)", ahex, t["surface"], "componente")
-        check(tname, aname, "foco=relleno/fondo", ahex, t["bg"], "componente")
+        # El anillo de foco usa el tono derivado (correccion D.2), no el relleno.
+        check(tname, aname, "foco=acento-derivado/fondo", atext, t["bg"], "componente")
+        check(tname, aname, "foco=acento-derivado/superficie", atext, t["surface"], "componente")
+        # Borde de 1 px del boton primario (mismo tono derivado).
+        check(tname, aname, "borde-primario/fondo", atext, t["bg"], "componente")
     check(tname, "-", "borde-control/fondo", t["border"], t["bg"], "componente")
     check(tname, "-", "borde-control/superficie", t["border"], t["surface"], "componente")
     # hairline: border al 48/255 sobre superficie (separador decorativo)
@@ -180,7 +184,11 @@ for r in rows:
 lines += ["",
           "Nota: `hairline` es un separador decorativo (borde al 19 % sobre la",
           "superficie); no lleva información por sí solo y queda exento de umbral.",
-          "El foco de teclado en código es el relleno del acento (`focus = accent`);",
-          "se mide como componente 3:1 contra fondo y superficie."]
+          "El foco de teclado es el tono derivado del acento (correccion D.2:",
+          "el relleno morado en oscuro no llegaba a 3:1); se mide como",
+          "componente contra fondo y superficie. El borde de 1 px del boton",
+          "primario usa ese mismo tono; los pares relleno/fondo se conservan",
+          "como informacion (el relleno no es el unico identificador: hay",
+          "texto encima y borde derivado)."]
 out.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"\nresultado.md: {len(rows)} pares, {len(fails)} fallos -> {out}")

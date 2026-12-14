@@ -42,12 +42,23 @@ clara del tema para no bajar de 4,5:1.
 | Superficie alternativa | `#262626` | `#efeff1` | |
 | Texto principal | `#e8e8e8` | `#171717` | 14,63 / 16,75 |
 | Texto secundario | `#a3a3a3` | `#525252` | 6,53 / 7,81 |
-| Acento, relleno | `#2563eb` con texto blanco | igual | 5,17 |
-| Acento, texto y enlaces | `#60a5fa` | `#1d4ed8` | 5,95 / 5,84 |
+| Acento, relleno | el elegido, con texto blanco u oscuro segun contraste | igual | ≥ 4,5 (sobre-acento) |
+| Acento, texto y enlaces | tono derivado por acento (tabla siguiente) | tono derivado | ≥ 4,5 |
+
+El tono de texto del acento no es fijo: se deriva mezclando el relleno hacia
+blanco (oscuro) o negro (claro) hasta llegar a 4,5:1 contra la superficie
+alternativa del tema. Valores medidos:
+
+| Acento | Relleno | Texto oscuro | Texto claro |
+| --- | --- | --- | --- |
+| Azul | `#2563eb` | `#5c8af0` | `#2563eb` |
+| Verde | `#15803d` | `#50a06e` | `#147a3a` |
+| Morado | `#6d28d9` | `#a77ee8` | `#6d28d9` |
+| Ámbar | `#b45309` | `#c77e46` | `#ab4f09` |
 | Error, texto | `#f87171` | `#b91c1c` | 5,96 / 6,47 |
 | Éxito, texto | `#22c55e` | `#15803d` | 7,23 / 5,02 |
 | Borde de control | `#8a8a8a` | `#737373` | 4,38 / 4,13 |
-| Anillo de foco | `#93c5fd` sobre azul | igual | 9,94 |
+| Anillo de foco | tono derivado del acento | igual | ≥ 3:1 (componente) |
 
 Dos ajustes sobre las capturas, obligados por contraste: el azul `#2563eb` sirve
 como relleno pero no como texto, y el rojo de texto sube a `#f87171` porque
@@ -78,7 +89,9 @@ cualquier plantilla. Bordes de 1 px, sin sombras: la jerarquía la hace el color
 superficie, no la elevación.
 
 Escala de espacio 4, 8, 12, 16, 24, 32. Las filas de tabla miden 32 px en densidad
-compacta y 42 px en cómoda. La ventana abre a 1100 x 600 y no baja de 860 x 520.
+compacta y 42 px en cómoda. La ventana abre a 1180 x 720 y no baja de 900 x 560
+(puntos lógicos; ambos se multiplican por el factor de zoom del tamaño de texto
+para que el texto grande no recorte el contenido).
 
 ## Estados
 
@@ -110,3 +123,20 @@ carpeta, deshacer); el resto del texto va sin icono.
   en la misma pantalla.
 - El botón primario solo aparece cuando hay algo que confirmar. Si la vista previa
   está vacía, se muestra deshabilitado y con el motivo en la barra de estado.
+
+## Registro de cambios visuales
+
+- 2026-12-14 — Piloto de Inicio (propuesta visual aprobada): iconos por pestaña
+  dibujados con `egui::Painter` (trazo 1,5 px), Inicio a una sola columna sin
+  repetir carpeta activa ni quitar métricas útiles (solo pendientes de revisión
+  y última organización; fuera «espacio movido» y «reglas activas»), franja de
+  revisión pendiente con la superficie alternativa existente y Vista previa como
+  acción primaria, título de página a 22 px, actividad reciente en una línea con
+  «N destinos», anillo de foco con el tono derivado del acento (corrección D.2:
+  el relleno morado en oscuro no llegaba a 3:1) y corrección de las tres
+  discrepancias entre este documento y el código (acentos derivados, foco y
+  tamaño de ventana). La pestaña avanzada se renombra a «Reglas especiales» en
+  el lateral: su contenido es el editor de reglas, no la acción de organizar.
+- 2026-12-13 — Sesión 2 técnica: aviso de revisión con rutas, truncado de rutas
+  largas en Ajustes, margen del índice lateral, hint de Apariencia, textos de
+  confirmación y ventana escalada con el zoom de texto. Sin tocar este contrato.

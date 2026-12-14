@@ -33,8 +33,9 @@ impl Palette {
         palette.accent = accent;
         palette.accent_text = accent_text;
         palette.on_accent = better_text(accent);
-        // El foco de teclado sigue al acento elegido, no a un azul fijo.
-        palette.focus = accent;
+        // El anillo de foco usa el tono derivado, no el relleno: el morado en
+        // oscuro no llega a 3:1 como componente (medido, contraste.py).
+        palette.focus = accent_text;
         palette
     }
 

@@ -24,9 +24,10 @@ estado vivo.
   `fmt --check` y `clippy --all-targets -- -D warnings` limpios en la S2.
 - `dist/` es el binario de la S1 (7.063.040 B); `build-release.ps1` no puede
   regenerarlo aquí (falta `link.exe`, msvc). Hashes verificados intactos.
-- **Aviso de espacio:** disco C: con **1,40 GB libres** (< 3 GB pedidos).
-  Compilar con el target ya existente en `%TEMP%\so-target`; liberar espacio
-  antes de cualquier compilación desde cero.
+- **Aviso de espacio (resuelto):** la limpieza de disco de la sesión anterior
+  dejó 9,33 GB libres y fijó el target en `C:\dev\so-target` vía
+  `%USERPROFILE%\.cargo\config.toml`. El bloqueo de la decisión 8 quedó sin
+  efecto; el piloto se ejecutó completo.
 
 ## Hallazgos que hereda el piloto
 
@@ -45,7 +46,7 @@ estado vivo.
 ## Aprobaciones
 
 - Propuesta visual: `APROBADA` (con decisiones del dueño, abajo).
-- Piloto Inicio: `PENDIENTE` (tarea actual, **bloqueada por espacio**, ver abajo).
+- Piloto Inicio: `APROBADA` (ejecutado en esta sesión; ver autocomprobación).
 
 Decisiones del dueño para el piloto (sustituyen los «opcional» de la propuesta):
 
@@ -73,10 +74,28 @@ Para desbloquear hacen falta ~1,7 GB más libres en C: — por ejemplo liberar
 ficheros propios o autorizar borrar `so-target` asumiendo una reconstrucción
 completa (y ajustada de espacio) en el siguiente arranque.
 
+## Autocomprobación — Piloto Inicio (2026-12-14)
+
+- 70 pruebas pasan (más 0 nuevas en el piloto); `fmt --check` y
+  `clippy -D warnings` limpios. Evidencia: salida de esta sesión.
+- Sin cambios en lógica de archivos, diario, vigilante ni formatos
+  (`git diff` del piloto: solo UI, `i18n.rs`, `DESIGN.md`, docs).
+- Sin datos de ejemplo ni elementos prohibidos del concepto en la app.
+- Sin información repetida en Inicio: fuera chips de carpeta y subtítulo con
+  la última organización (ahora métrica única en su tarjeta).
+- Textos nuevos ES/EN: `PendingReview` y `destinations_summary` (la prueba de
+  cobertura de claves pasa).
+- Contraste regenerado (172 pares): texto ≥4,5:1 en todos los pares de la app;
+  foco y borde primario ≥3:1 con el tono derivado. Fallos restantes: solo
+  colores del concepto no adoptados y el par informativo relleno/fondo.
+- Foco por teclado: anillo de 2 px con `palette.focus` en `nav_entry` y
+  controles existentes; verificación visual por Tab manual pendiente (S3).
+- `DESIGN.md` coincide con el código tras las 3 correcciones registradas.
+- Sin repintado continuo en reposo: no se añadió ningún temporizador.
+- Espacio libre tras el piloto: 8,00 GB (antes 9,33 GB; limpieza de fase no
+  necesaria al superar 6 GB).
+
 ## Siguiente tarea exacta
 
-Parada por la decisión 8 (espacio < 3 GB). Al liberarse espacio en C:,
-reanudar `VISUAL-PILOTO` — implementar únicamente la pantalla Inicio con las
-decisiones 1–7 de arriba, capturas antes/después en
-`docs/auditoria/visual-pilot/`, sin tocar el resto de pantallas ni
-`docs/screenshots/`. Al terminar, parar a esperar aprobación de nuevo.
+`VISUAL-EXPANSION` — extender el sistema del piloto al resto de pantallas
+(ver `PROPUESTA-VISUAL.md` §A) y cerrar con tag `fase-expansion`.

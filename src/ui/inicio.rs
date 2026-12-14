@@ -4,7 +4,7 @@ use eframe::egui::{self, Align, Layout, RichText};
 
 use super::theme::{self, Palette};
 use super::widgets;
-use super::{App, Tab, last_run_label};
+use super::{App, Tab};
 use crate::config;
 use crate::i18n::{self, Key};
 use crate::journal::{BatchSummary, format_stamp};
@@ -93,7 +93,7 @@ fn empty(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
                         .color(if current { palette.text } else { palette.muted }),
                 );
                 if step < 3 {
-                    ui.label(RichText::new("→").size(13.0).color(palette.muted));
+                    ui.add_space(8.0);
                 }
             }
         });
@@ -117,12 +117,10 @@ fn header(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
             };
             ui.label(
                 RichText::new(&title)
-                    .size(24.0)
+                    .size(22.0)
                     .strong()
                     .color(palette.text),
             );
-            ui.add_space(2.0);
-            widgets::small_muted(ui, palette, &last_run_label(app));
         });
 
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -134,19 +132,6 @@ fn header(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
                 app.pick_folder();
             }
         });
-    });
-
-    ui.add_space(10.0);
-
-    ui.horizontal_wrapped(|ui| {
-        for root in &app.settings.roots {
-            let name = root
-                .path
-                .file_name()
-                .map(|name| name.to_string_lossy().into_owned())
-                .unwrap_or_else(|| root.path.display().to_string());
-            widgets::folder_chip(ui, palette, &name);
-        }
     });
 }
 
@@ -197,27 +182,31 @@ fn auto_organize(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
 }
 
 fn stats(app: &App, ui: &mut egui::Ui, palette: &Palette) {
-    let totals = &app.totals;
-    let rules = app.settings.enabled_rules().to_string();
-    let files = totals.files.to_string();
-    let bytes = i18n::bytes_size(app.lang, totals.bytes);
-    let organized_hint = i18n::t(app.lang, Key::FilesLabel);
+    // Solo lo que decide algo ahora: cuanto queda por revisar y cuando fue
+    // la ultima organizacion. Sin contadores historicos de relleno.
+    let pending = app
+        .plan
+        .as_ref()
+        .map(|plan| plan.selected_count())
+        .unwrap_or(0);
+    let last = app
+        .history
+        .first()
+        .map(|batch| format_stamp(&batch.at))
+        .unwrap_or_else(|| "—".to_string());
 
-    ui.columns(3, |columns| {
+    ui.columns(2, |columns| {
         widgets::card(&mut columns[0], palette, |ui| {
             widgets::stat(
                 ui,
                 palette,
-                i18n::t(app.lang, Key::TotalOrganized),
-                &files,
-                organized_hint,
+                i18n::t(app.lang, Key::PendingReview),
+                &i18n::files_label(app.lang, pending),
+                "",
             );
         });
         widgets::card(&mut columns[1], palette, |ui| {
-            widgets::stat(ui, palette, i18n::t(app.lang, Key::SpaceFreed), &bytes, "");
-        });
-        widgets::card(&mut columns[2], palette, |ui| {
-            widgets::stat(ui, palette, i18n::t(app.lang, Key::ActiveRules), &rules, "");
+            widgets::stat(ui, palette, i18n::t(app.lang, Key::LastOrganize), &last, "");
         });
     });
 }
@@ -230,27 +219,39 @@ fn banner(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
         .filter(|(count, _)| *count > 0);
 
     if let Some((files, destinations)) = ready {
-        widgets::card(ui, palette, |ui| {
-            ui.horizontal(|ui| {
-                let (dot, _) = ui.allocate_exact_size(egui::vec2(8.0, 8.0), egui::Sense::hover());
-                ui.painter()
-                    .circle_filled(dot.center(), 4.0, palette.accent);
+        // Franja de revisión pendiente: superficie alternativa existente, sin
+        // tonos nuevos. La accion primaria es revisar en Vista previa.
+        egui::Frame::NONE
+            .fill(palette.surface_alt)
+            .stroke(egui::Stroke::new(1.0, palette.hairline()))
+            .corner_radius(egui::CornerRadius::same(4))
+            .inner_margin(egui::Margin::same(14))
+            .show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    let (dot, _) =
+                        ui.allocate_exact_size(egui::vec2(8.0, 8.0), egui::Sense::hover());
+                    ui.painter()
+                        .circle_filled(dot.center(), 4.0, palette.accent);
 
-                ui.label(
-                    RichText::new(i18n::plan_ready(app.lang, files, &destinations))
-                        .size(14.0)
-                        .color(palette.text),
-                );
+                    ui.add(
+                        egui::Label::new(
+                            RichText::new(i18n::plan_ready(app.lang, files, &destinations))
+                                .size(14.0)
+                                .color(palette.text),
+                        )
+                        .truncate(),
+                    );
 
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if widgets::accent_button(ui, palette, i18n::t(app.lang, Key::TabPreview))
-                        .clicked()
-                    {
-                        app.tab = Tab::Vista;
-                    }
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        if widgets::accent_button(ui, palette, i18n::t(app.lang, Key::TabPreview))
+                            .clicked()
+                        {
+                            app.tab = Tab::Vista;
+                        }
+                    });
                 });
             });
-        });
         return;
     }
 
@@ -306,10 +307,18 @@ fn recent(app: &mut App, ui: &mut egui::Ui, palette: &Palette) {
                             .color(palette.muted),
                     );
                     ui.horizontal(|ui| {
-                        ui.label(
-                            RichText::new(batch.destinations.join(", "))
+                        // Una linea por fila: conteo si hay muchos destinos y
+                        // el detalle completo al pasar el raton si se recorta.
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(i18n::destinations_summary(
+                                    app.lang,
+                                    &batch.destinations,
+                                ))
                                 .size(13.0)
                                 .color(palette.muted),
+                            )
+                            .truncate(),
                         );
                         if batch.undone {
                             widgets::pill(
