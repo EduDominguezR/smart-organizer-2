@@ -265,6 +265,29 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Evaluación v3: listo para pruebas adicionales. Pendiente: publicación msvc
   firmada y matriz manual completa.
 
+## Autocomprobación — V4 cierre de publicación (2026-12-14)
+
+- MSVC diagnosticado: sin `link.exe`/`cl.exe`/`signtool.exe`, sin Visual
+  Studio/SDK (vswhere ausente); `build-release.ps1` sale 101 sin tocar
+  `dist/` (hash idéntico). Firma: `NotSigned`, sin certificados en los
+  almacenes. Ambos bloqueos externos documentados en
+  `docs/RELEASE-PENDIENTE.md`.
+- Matriz ejecutada donde el entorno permite: flujo GUI/CLI, rutas largas,
+  solo lectura por ACL, instancia única, copia con cierre forzado, Narrador
+  por UIA y detección OneDrive en seco — todo APROBADO con evidencia en
+  `docs/prueba-manual-matriz.md`. Pendiente: Windows 10, escalado 100/150 %,
+  movimiento real en OneDrive, teclado a mano, pocos recursos, sin
+  aceleración gráfica e inicio automático.
+- Bandeja: comportamiento verificado (vive oculta con su vigilante); la
+  captura del menú no fue posible con el dock personalizado del equipo —
+  procedimiento en la matriz.
+- 70/70 pruebas; fmt/clippy limpios; sin cambios de código en V4 salvo
+  documentación. Memoria v4 repetida: privada GUI 45,8 MB, vigilante 2,2 MB.
+- `dist/`: 5 archivos, hashes verificados; binarios gnu actuales (los de la
+  orden del usuario en la entrega anterior), sin firmar.
+- Informe: `docs/informe-v4.md`. Clasificación: CANDIDATO DE PUBLICACIÓN —
+  REQUIERE PRUEBAS ADICIONALES.
+
 ## Siguiente tarea exacta
 
 Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
@@ -272,6 +295,8 @@ Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
 equivalencia demostrada. Cierre anterior: publicación pendiente documentada
 y matriz manual en `PENDIENTE`.
 
-Ejecución v3 cerrada (`docs/informe-v3.md`). Siguiente paso humano: ejecutar
-`docs/prueba-manual-matriz.md` y regenerar `dist/` con Build Tools
-(`docs/RELEASE-PENDIENTE.md`); decidir a–e en `DECISIONES-PENDIENTES.md`.
+Ejecución V4 cerrada (`docs/informe-v4.md`): candidato de publicación.
+Siguiente paso humano: instalar Build Tools (requisito en
+`docs/RELEASE-PENDIENTE.md`), regenerar y firmar si se decide, y ejecutar el
+resto de `docs/prueba-manual-matriz.md` (Windows 10, 100/150 %, OneDrive con
+movimiento, teclado/Narrador a oído).
