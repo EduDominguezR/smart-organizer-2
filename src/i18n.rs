@@ -78,6 +78,7 @@ pub enum Key {
     RulesTitle,
     WatchTitle,
     AppearanceTitle,
+    AppearanceHint,
     AdvancedTitle,
     ThemeLabel,
     ThemeDark,
@@ -533,6 +534,7 @@ pub const ALL_KEYS: &[Key] = &[
     Key::RulesTitle,
     Key::WatchTitle,
     Key::AppearanceTitle,
+    Key::AppearanceHint,
     Key::AdvancedTitle,
     Key::ThemeLabel,
     Key::ThemeDark,
@@ -1049,6 +1051,8 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::WatchTitle) => "Watching",
         (Lang::Es, K::AppearanceTitle) => "Apariencia",
         (Lang::En, K::AppearanceTitle) => "Appearance",
+        (Lang::Es, K::AppearanceHint) => "Tema, color de acento y tamaño del texto.",
+        (Lang::En, K::AppearanceHint) => "Theme, accent color and text size.",
         (Lang::Es, K::AdvancedTitle) => "Avanzado",
         (Lang::En, K::AdvancedTitle) => "Advanced",
         (Lang::Es, K::ThemeLabel) => "Tema",
@@ -1292,10 +1296,10 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::Es, K::Undone) => "Deshecho",
         (Lang::En, K::Undone) => "Undone",
         (Lang::Es, K::TrashNote) => {
-            "Lo que va a la papelera se recupera desde la Papelera del sistema. Deshacer solo devuelve los movimientos."
+            "Lo que va a la papelera se puede recuperar desde la Papelera del sistema o deshaciendo el lote."
         }
         (Lang::En, K::TrashNote) => {
-            "Anything sent to the trash is recovered from the system Trash. Undo only moves files back."
+            "Anything sent to the trash can be recovered from the system Trash or by undoing the batch."
         }
         (Lang::Es, K::SkippedNote) => {
             "{files} archivos no se tocan por ser recientes, estar ocultos o ya estar en su sitio."
@@ -2065,8 +2069,8 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
         (Lang::En, K::DuplicatesDelete) => "Send to Recycle Bin",
         (Lang::Es, K::DuplicatesFreed) => "Se liberarán",
         (Lang::En, K::DuplicatesFreed) => "Will free up",
-        (Lang::Es, K::DuplicatesAction) => "Enviando a la papelera",
-        (Lang::En, K::DuplicatesAction) => "Sending to the Recycle Bin",
+        (Lang::Es, K::DuplicatesAction) => "Sí, enviar a la papelera",
+        (Lang::En, K::DuplicatesAction) => "Yes, send to the Recycle Bin",
         (Lang::Es, K::DuplicatesNoSelection) => {
             "Selecciona al menos una copia para enviar a la papelera."
         }
@@ -2583,10 +2587,10 @@ pub fn confirm_trash_body(lang: Lang, files: usize) -> String {
 pub fn confirm_move_body(lang: Lang, files: usize) -> String {
     match lang {
         Lang::Es => format!(
-            "Se moverían {files} archivos. Nada se borra: los originales se conservan y el lote se puede deshacer."
+            "Se moverían {files} archivos a su grupo. No se borra ninguno y el lote se puede deshacer."
         ),
         Lang::En => format!(
-            "{files} files would move. Nothing is deleted: originals are kept and the batch can be undone."
+            "{files} files would move into their group. None is deleted and the batch can be undone."
         ),
     }
 }
@@ -2797,8 +2801,22 @@ pub fn drop_none(lang: Lang) -> String {
 pub fn duplicates_found(lang: Lang, groups: usize, files: usize, bytes: u64) -> String {
     let size = bytes_size(lang, bytes);
     match lang {
-        Lang::Es => format!("{groups} grupos · {files} archivos · {size} por liberar"),
-        Lang::En => format!("{groups} groups · {files} files · {size} to free up"),
+        Lang::Es => {
+            let groups = if groups == 1 {
+                "1 grupo".to_string()
+            } else {
+                format!("{groups} grupos")
+            };
+            format!("{groups} · {files} archivos · {size} por liberar")
+        }
+        Lang::En => {
+            let groups = if groups == 1 {
+                "1 group".to_string()
+            } else {
+                format!("{groups} groups")
+            };
+            format!("{groups} · {files} files · {size} to free up")
+        }
     }
 }
 

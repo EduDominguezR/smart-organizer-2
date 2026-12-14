@@ -21,7 +21,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
 
     egui::Panel::left("ajustes_indice")
         .exact_size(188.0)
-        .frame(egui::Frame::NONE)
+        .frame(egui::Frame::NONE.inner_margin(egui::Margin {
+            left: 0,
+            right: 18,
+            top: 0,
+            bottom: 0,
+        }))
         .show(ui, |ui| {
             ui.vertical(|ui| {
                 let mut sections = vec![
@@ -825,7 +830,7 @@ fn appearance(app: &mut App, ui: &mut egui::Ui, palette: &Palette, dirty: &mut b
         ui,
         palette,
         i18n::t(app.lang, Key::AppearanceTitle),
-        i18n::t(app.lang, Key::AccentLabel),
+        i18n::t(app.lang, Key::AppearanceHint),
     );
 
     widgets::card_titled(ui, palette, i18n::t(app.lang, Key::ThemeLabel), |ui| {

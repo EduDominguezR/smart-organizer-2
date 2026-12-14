@@ -421,7 +421,10 @@ pub fn key_value(ui: &mut Ui, palette: &Palette, key: &str, value: &str) {
             egui::vec2(170.0, 28.0),
             egui::Label::new(RichText::new(key).size(13.0).color(palette.muted)),
         );
-        ui.label(RichText::new(value).size(13.0).color(palette.text));
+        // Una ruta larga se recorta con puntos suspensivos en vez de salirse
+        // de la tarjeta; el propio Label muestra el texto completo al pasar
+        // el raton, solo cuando de verdad se recorto.
+        ui.add(egui::Label::new(RichText::new(value).size(13.0).color(palette.text)).truncate());
     });
 }
 

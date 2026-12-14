@@ -187,6 +187,21 @@ impl Journal {
             fs::create_dir_all(parent).map_err(|err| Error::io(parent, err))?;
         }
 
+        // Un diario sin salto final (corte a mitad de una escritura) pegaria
+        // el registro nuevo a la linea anterior y ambos se perderian al
+        // recargar. Se añade el salto que falta antes de anexar.
+        let mut needs_newline = false;
+        if let Ok(mut existing) = File::open(&self.path) {
+            use std::io::{Seek, SeekFrom};
+            if existing.seek(SeekFrom::End(-1)).is_ok() {
+                let mut byte = [0u8; 1];
+                needs_newline = existing.read_exact(&mut byte).is_ok() && byte[0] != b'\n';
+            }
+        }
+        if needs_newline {
+            buffer.insert(0, '\n');
+        }
+
         let mut file = OpenOptions::new()
             .create(true)
             .append(true)
@@ -1002,5 +1017,27 @@ mod tests {
         let summary = journal.batch_summaries().into_iter().next().expect("batch");
         assert_eq!(summary.review, 1);
         assert_eq!(summary.files, 0);
+    }
+
+    #[test]
+    fn an_unterminated_last_line_survives_the_next_append() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let from = dir.path().join("origen.txt");
+        let to = dir.path().join("destino.txt");
+        fs::write(&from, b"contenido").expect("origen");
+        fs::write(&to, b"contenido").expect("destino");
+        let path = pending_journal(dir.path(), &from, &to, 9);
+        // Como quedaria tras un corte a mitad de escritura: sin el salto final.
+        let text = fs::read_to_string(&path).expect("leer diario");
+        fs::write(&path, text.trim_end_matches('\n')).expect("reescribir diario");
+
+        let journal = Journal::open(path.clone()).expect("reopen");
+        let summary = journal.batch_summaries().into_iter().next().expect("batch");
+        assert_eq!(summary.review, 1);
+
+        // Y sigue ahi al recargar: el registro de revision no quedo pegado.
+        let again = Journal::open(path).expect("segunda apertura");
+        let summary = again.batch_summaries().into_iter().next().expect("batch");
+        assert_eq!(summary.review, 1);
     }
 }

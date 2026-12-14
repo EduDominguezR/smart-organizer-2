@@ -2007,10 +2007,9 @@ impl App {
             .inner_margin(Margin::symmetric(14, 10))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    let label = ui.label(RichText::new(text).size(13.0).color(palette.text));
-                    if let Some(detail) = detail {
-                        label.on_hover_text(detail);
-                    }
+                    // Botones a la derecha y el texto ocupando lo que queda:
+                    // los avisos largos (revisión de la papelera) envuelven en
+                    // varias líneas en vez de recortarse bajo el botón.
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if ui
                             .add(
@@ -2033,6 +2032,17 @@ impl App {
                         {
                             self.undo_pending_change();
                         }
+                        ui.with_layout(Layout::left_to_right(Align::TOP), |ui| {
+                            let label = ui.add(
+                                egui::Label::new(
+                                    RichText::new(text).size(13.0).color(palette.text),
+                                )
+                                .wrap(),
+                            );
+                            if let Some(detail) = detail {
+                                label.on_hover_text(detail);
+                            }
+                        });
                     });
                 });
             });
@@ -2444,15 +2454,18 @@ impl Drop for App {
 /// Punto de entrada que usa `main.rs`.
 pub fn run(lang: Lang) -> Result<(), Error> {
     let settings = Settings::load().unwrap_or_default();
+    // El zoom de egui reduce los puntos que caben en la ventana; winit mide en
+    // pixeles logicos. Sin multiplicar, el texto grande recortaba el contenido.
+    let zoom = settings.text_size.scale();
     let size = settings.window_size;
     let position = settings.window_pos;
     let mut viewport = egui::ViewportBuilder::default()
-        .with_inner_size([size.0, size.1])
-        .with_min_inner_size([900.0, 560.0])
+        .with_inner_size([size.0 * zoom, size.1 * zoom])
+        .with_min_inner_size([900.0 * zoom, 560.0 * zoom])
         .with_icon(icon::viewport_icon())
         .with_title(i18n::t(lang, Key::AppName));
     if position.0 >= 0.0 && position.1 >= 0.0 {
-        viewport = viewport.with_position([position.0, position.1]);
+        viewport = viewport.with_position([position.0 * zoom, position.1 * zoom]);
     }
 
     let options = eframe::NativeOptions {

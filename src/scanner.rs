@@ -326,7 +326,7 @@ fn walk(
                 // hace una vez por carpeta, no una por archivo: una union o
                 // enlace que apunte fuera se descarta aqui.
                 match dunce::canonicalize(&path) {
-                    Ok(canonical) if canonical.starts_with(root) => {
+                    Ok(canonical) if comparable(&canonical).starts_with(root) => {
                         stack.push((canonical, depth + 1));
                     }
                     _ => continue,
@@ -410,8 +410,17 @@ fn inside_root(path: &Path, root: &Path) -> bool {
     };
 
     match dunce::canonicalize(parent) {
-        Ok(canonical) => canonical.starts_with(root),
+        Ok(canonical) => comparable(&canonical).starts_with(root),
         Err(_) => false,
+    }
+}
+
+/// `dunce` deja el prefijo `\\?\` cuando quitarlo superaria MAX_PATH; la raiz
+/// no lo lleva, asi que se compara sin el o las rutas largas quedarian fuera.
+fn comparable(path: &Path) -> &Path {
+    match path.to_str() {
+        Some(text) => Path::new(text.strip_prefix(r"\\?\").unwrap_or(text)),
+        None => path,
     }
 }
 
