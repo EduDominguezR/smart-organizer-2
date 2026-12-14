@@ -167,6 +167,21 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Sin dependencias nuevas ni retiradas (las 18 tienen uso demostrado).
 - Espacio libre al cerrar la Etapa 2: >7 GB (sin limpieza de fase).
 
+## Autocomprobación — Optimización Etapa 3 (2026-12-14)
+
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios.
+- Mediciones con el mismo método (`docs/rendimiento-opt.md`,
+  `scripts/measure.ps1`, banco release): escaneo 787 ms, plan 957 ms,
+  duplicados 2.338 ms, diario 368 ms; reposo 0 % en los cuatro estados,
+  memorias 96,4/96,3/109,3/11,1 MB. Todo dentro del ruido frente a la Fase C
+  (789/949/2.393/365 ms; RC visible 0,25 %) y la S2.
+- Ninguna optimización de velocidad aplicada: el único candidato claro
+  (reusar el hash parcial en archivos ≤64 KiB, `duplicates.rs`) costaría
+  microsegundos por archivo en el banco y no es medible; por la regla
+  «sin medición no hay optimización» queda diferido a la Etapa 4.
+- Binario release: 7.090.688 bytes (−512 frente a RC por el código muerto).
+- Espacio libre al cerrar: >7 GB (sin limpieza de fase).
+
 ## Siguiente tarea exacta
 
 ## Siguiente tarea exacta
