@@ -288,6 +288,24 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Informe: `docs/informe-v4.md`. Clasificación: CANDIDATO DE PUBLICACIÓN —
   REQUIERE PRUEBAS ADICIONALES.
 
+## Autocomprobación — V4.1 validación completa (2026-12-14)
+
+- MSVC re-diagnosticado: sin `link.exe`/`cl.exe`/`signtool.exe`, sin Visual
+  Studio/SDK ni `vswhere` (confirmado también en registro de desinstalados);
+  firma `NotSigned` y 0 certificados. Bloqueos externos, sin instalar nada.
+- Matriz: APROBADO además en V4.1 — OneDrive real (movimiento sin descargar
+  el archivo `U`), teclado completo por UIA (Tab/Shift+Tab/Enter) y recursos
+  limitados por afinidad (2.000 archivos, 2,7 s, pico 5,9 MB). Pendiente:
+  Windows 10, 100/150 % (override DPI sin efecto, retirado), raíz del sistema,
+  inicio automático, sin aceleración gráfica y captura de bandeja (dock
+  personalizado; comportamiento sí verificado).
+- Memoria v4 repetida: privada GUI 45,8 MB, vigilante 2,2 MB (2ª pasada).
+- 70/70 pruebas; fmt/clippy limpios; sin cambios de código salvo
+  `scripts/measure.ps1` (medición) heredado de v3. `dist/` intacto y con
+  hashes coincidentes con la compilación en `C:\dev\so-target\release`.
+- Informe: `docs/informe-v4.1.md`. Clasificación sin cambios: CANDIDATO —
+  REQUIERE PRUEBAS ADICIONALES.
+
 ## Siguiente tarea exacta
 
 Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
@@ -300,3 +318,8 @@ Siguiente paso humano: instalar Build Tools (requisito en
 `docs/RELEASE-PENDIENTE.md`), regenerar y firmar si se decide, y ejecutar el
 resto de `docs/prueba-manual-matriz.md` (Windows 10, 100/150 %, OneDrive con
 movimiento, teclado/Narrador a oído).
+
+Ejecución V4.1 cerrada (`docs/informe-v4.1.md`): candidato de publicación.
+Siguiente paso humano: instalar Build Tools con C++ x64 + SDK, aportar
+certificado y datos de `DATOS-PENDIENTES.md`, y ejecutar la matriz pendiente
+(Windows 10, escalado 100/150 %, inicio automático, captura de bandeja).
