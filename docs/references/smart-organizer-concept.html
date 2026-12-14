@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Organizer — Concepto visual</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #171717;
+    --surface: #1f1f1f;
+    --surface-2: #262626;
+    --surface-hover: #303030;
+    --text: #e8e8e8;
+    --muted: #a3a3a3;
+    --subtle: #777777;
+    --line: #343434;
+    --line-strong: #555555;
+    --blue: #2563eb;
+    --blue-text: #60a5fa;
+    --green: #22c55e;
+    --red: #f87171;
+    --radius: 4px;
+    --radius-primary: 6px;
+    --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: #101010;
+    color: var(--text);
+    font: 13px/1.45 var(--font);
+    padding: 24px;
+  }
+  button { font: inherit; color: inherit; }
+  .window {
+    width: min(1420px, 100%);
+    min-height: 790px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid #303030;
+    border-radius: 8px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 62px minmax(650px, 1fr) 38px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    background: #191919;
+    gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 230px; }
+  .brand-mark {
+    width: 27px; height: 27px; display: grid; place-items: center;
+    border: 1px solid #484848; border-radius: 5px; color: #d9d9d9;
+  }
+  .brand-name { font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
+  .version { color: var(--subtle); font-size: 11px; margin-left: 2px; }
+  .concept-tag {
+    color: #b8b8b8; border: 1px solid #414141; border-radius: 3px;
+    padding: 3px 6px; font-size: 9px; letter-spacing: .7px; text-transform: uppercase;
+    margin-left: 5px;
+  }
+  .top-actions { display: flex; align-items: center; gap: 9px; }
+  .folder-select, .btn {
+    min-height: 36px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    background: transparent; padding: 0 12px; display: inline-flex; align-items: center;
+    justify-content: center; gap: 9px; cursor: pointer; transition: background-color .12s ease, border-color .12s ease;
+  }
+  .folder-select { background: var(--surface); border-color: var(--line); min-width: 135px; justify-content: flex-start; }
+  .btn:hover, .folder-select:hover { background: var(--surface-hover); border-color: #737373; }
+  .btn:focus-visible, .folder-select:focus-visible, .nav-item:focus-visible {
+    outline: 2px solid #93c5fd; outline-offset: 2px;
+  }
+  .btn-primary { background: var(--blue); border-color: var(--blue); color: white; border-radius: var(--radius-primary); font-weight: 600; padding: 0 15px; }
+  .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  .btn-quiet { color: #d1d1d1; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; flex: 0 0 auto; }
+  .body-grid { display: grid; grid-template-columns: 194px minmax(0, 1fr); min-height: 0; }
+  .sidebar {
+    background: #191919; border-right: 1px solid var(--line); padding: 20px 12px 14px;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .side-label { color: #777; text-transform: uppercase; font-size: 10px; letter-spacing: .8px; padding: 0 11px; margin: 4px 0 10px; }
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+  .nav-item {
+    height: 38px; display: flex; align-items: center; gap: 11px; padding: 0 11px;
+    color: #b2b2b2; background: transparent; border: 1px solid transparent; border-radius: 4px;
+    cursor: pointer; text-align: left; width: 100%; position: relative;
+  }
+  .nav-item svg { color: #929292; flex: 0 0 auto; }
+  .nav-item:hover { color: var(--text); background: #222; }
+  .nav-item.active { background: #202b3e; color: #f2f5fb; border-color: #29364b; }
+  .nav-item.active svg { color: #8db8ff; }
+  .nav-item.active::before { content: ""; position: absolute; width: 2px; left: -1px; top: 8px; bottom: 8px; background: #60a5fa; border-radius: 2px; }
+  .nav-separator { height: 1px; background: var(--line); margin: 15px 8px; }
+  .sidebar-spacer { flex: 1; }
+  .watch-card { border-top: 1px solid var(--line); padding: 15px 10px 5px; }
+  .watch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+  .watch-title { font-size: 11px; color: #bcbcbc; }
+  .watch-state { color: var(--muted); font-size: 11px; }
+  .watch-sub { color: var(--subtle); font-size: 11px; }
+  main { padding: 27px 30px 30px; min-width: 0; }
+  .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+  .eyebrow { color: #929292; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+  h1 { font-size: clamp(25px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -.8px; margin: 0; font-weight: 600; }
+  .subtitle { color: var(--muted); margin-top: 8px; font-size: 12px; }
+  .subtitle .separator { padding: 0 6px; color: #606060; }
+  .page-actions { display: flex; gap: 8px; align-items: center; padding-top: 9px; flex-wrap: wrap; justify-content: flex-end; }
+  .page-actions .btn { min-height: 34px; font-size: 12px; }
+  .page-actions .btn-primary { min-height: 36px; }
+  .section-kicker { color: #8b8b8b; font-size: 10px; letter-spacing: .75px; text-transform: uppercase; margin-bottom: 12px; }
+  .metrics {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-bottom: 20px; background: transparent;
+  }
+  .metric { padding: 15px 21px 15px 17px; min-height: 92px; position: relative; }
+  .metric + .metric { border-left: 1px solid var(--line); }
+  .metric-label { color: var(--muted); font-size: 12px; }
+  .metric-value { font-size: 25px; font-weight: 600; letter-spacing: -.5px; margin-top: 5px; line-height: 1.2; }
+  .metric-unit { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 4px; letter-spacing: 0; }
+  .ready {
+    border: 1px solid #3c4d67; background: #1d2633; border-radius: 5px;
+    padding: 15px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; margin-bottom: 24px;
+  }
+  .ready-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .ready-symbol { width: 24px; height: 24px; border: 1px solid #49658c; border-radius: 4px; display: grid; place-items: center; color: #8db8ff; flex: 0 0 auto; }
+  .ready-title { font-weight: 600; color: #e6edf8; font-size: 13px; }
+  .ready-copy { color: #aebed4; font-size: 11px; margin-top: 3px; }
+  .ready .btn { border-color: #5578ad; color: #e8f1ff; min-height: 33px; white-space: nowrap; font-size: 12px; }
+  .content-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .82fr); gap: 26px; }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.15px; }
+  .text-link { border: 0; background: none; color: var(--blue-text); cursor: pointer; padding: 2px 0; font-size: 11px; text-decoration: none; }
+  .text-link:hover { color: #93c5fd; text-decoration: underline; }
+  .activity { min-width: 0; }
+  .table-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+  th { color: #929292; font-size: 10px; font-weight: 500; padding: 10px 9px; border-bottom: 1px solid var(--line); }
+  td { color: #d0d0d0; font-size: 11px; padding: 13px 9px; vertical-align: top; }
+  tbody tr { background: #202020; }
+  .date-cell { width: 155px; color: #bcbcbc; white-space: nowrap; }
+  .count-cell { width: 95px; white-space: nowrap; }
+  .destination-cell { color: #bcbcbc; line-height: 1.65; }
+  .table-foot { padding: 12px 9px; }
+  .side-summary { border-left: 1px solid var(--line); padding-left: 22px; }
+  .summary-block { padding: 0 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .summary-block:last-child { border-bottom: 0; margin-bottom: 0; }
+  .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; }
+  .summary-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .summary-name svg { color: #a4a4a4; flex: 0 0 auto; }
+  .summary-label { color: #bcbcbc; font-size: 12px; }
+  .summary-value { color: #e2e2e2; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .summary-note { color: var(--subtle); font-size: 11px; padding-left: 24px; margin-top: -4px; }
+  .folder-line { background: #202020; border: 1px solid var(--line); border-radius: 4px; padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .folder-name { display: flex; align-items: center; gap: 8px; color: #dedede; }
+  .folder-path { color: var(--subtle); font-size: 10px; margin-top: 2px; }
+  .folder-status { color: #9b9b9b; font-size: 10px; white-space: nowrap; }
+  .bottom-bar { display: flex; align-items: center; gap: 22px; padding: 0 18px; background: #191919; border-top: 1px solid var(--line); color: #a0a0a0; font-size: 10px; }
+  .status-item { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #777; }
+  .shortcut { margin-left: auto; color: #888; }
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 12px);
+    background: #292929; color: #ededed; border: 1px solid #555; border-radius: 4px;
+    padding: 10px 14px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .muted-icon { color: #929292; }
+  @media (max-width: 980px) {
+    body { padding: 0; }
+    .window { border-radius: 0; min-height: 100vh; grid-template-rows: 60px 1fr 38px; border: 0; }
+    main { padding: 23px 22px; }
+    .page-head { flex-direction: column; gap: 8px; }
+    .page-actions { justify-content: flex-start; padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .body-grid { grid-template-columns: 62px minmax(0, 1fr); }
+    .sidebar { padding: 16px 8px; }
+    .side-label, .nav-item span, .watch-card, .nav-separator { display: none; }
+    .nav-item { justify-content: center; padding: 0; }
+    .nav-item svg { width: 19px; height: 19px; }
+    .brand { min-width: 0; }
+    .brand-name { font-size: 13px; }
+    .concept-tag, .version { display: none; }
+    .topbar { padding: 0 13px; }
+    .folder-select { display: none; }
+    .top-actions { gap: 6px; }
+    .top-actions .btn { padding: 0 9px; min-height: 33px; }
+    main { padding: 20px 16px; }
+    .metrics { grid-template-columns: 1fr; }
+    .metric { min-height: 0; padding: 12px 10px; display: flex; align-items: center; justify-content: space-between; }
+    .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+    .metric-value { margin: 0; font-size: 20px; }
+    .content-grid { grid-template-columns: 1fr; }
+    .side-summary { border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
+    .ready { align-items: flex-start; flex-direction: column; }
+    .ready .btn { align-self: flex-end; }
+    .bottom-bar { gap: 10px; padding: 0 10px; }
+    .shortcut { display: none; }
+    .date-cell { width: 118px; }
+    .count-cell { width: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="window">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 6.5h6l2 2H20v9H4z"/><path d="M4 6.5v-1h6l2 2"/></svg>
+      </div>
+      <div class="brand-name">Smart Organizer</div>
+      <span class="version">v0.1.0</span>
+      <span class="concept-tag">Concepto visual</span>
+    </div>
+    <div class="top-actions">
+      <button class="folder-select" data-toast="Selector de carpeta — referencia visual">
+        <span class="dot"></span><span>Descargas</span>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <button class="btn btn-quiet" data-toast="Deshacer — acción de demostración"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>Deshacer</button>
+      <button class="btn btn-primary" data-toast="Prototipo visual: no se han movido archivos">Organizar ahora <span aria-hidden="true">→</span></button>
+    </div>
+  </header>
+
+  <div class="body-grid">
+    <aside class="sidebar">
+      <div class="side-label">Espacio de trabajo</div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item active" aria-current="page" data-view="Inicio" data-toast="Vista de Inicio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3.5 10 8.5-7 8.5 7v10h-6v-6h-5v6h-6z"/></svg><span>Inicio</span>
+        </button>
+        <button class="nav-item" data-view="Vista previa" data-toast="Vista previa — pantalla conceptual no incluida">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h18v14H3z"/><path d="M7 9h10M7 13h6M7 16h4"/></svg><span>Vista previa</span>
+        </button>
+        <button class="nav-item" data-view="Historial" data-toast="Historial — pantalla conceptual no incluida">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/><path d="M4 4v4.5h4.5M12 7v5l3 2"/></svg><span>Historial</span>
+        </button>
+        <button class="nav-item" data-view="Organizar" data-toast="Organizar — pantalla conceptual no incluida">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.7" fill="#191919"/><circle cx="15" cy="12" r="1.7" fill="#191919"/><circle cx="10" cy="19" r="1.7" fill="#191919"/></svg><span>Organizar</span>
+        </button>
+      </nav>
+      <div class="nav-separator"></div>
+      <nav class="nav" aria-label="Configuración">
+        <button class="nav-item" data-view="Ajustes" data-toast="Ajustes — pantalla conceptual no incluida">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.6 7.6 0 0 1-1.6.9l-.3 1.5h-3l-.3-1.5a7.6 7.6 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7.8 7.8 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.6 7.6 0 0 1 1.6-.9l.3-1.5h3l.3 1.5a7.6 7.6 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7.8 7.8 0 0 1 0 1.8Z"/></svg><span>Ajustes</span>
+        </button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="watch-card">
+        <div class="watch-head"><span class="watch-title">Vigilancia</span><span class="watch-state">Apagada</span></div>
+        <div class="watch-sub">1 carpeta activa</div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="page-head">
+        <div>
+          <div class="eyebrow">Resumen</div>
+          <h1>9 archivos listos</h1>
+          <div class="subtitle">Descargas <span class="separator">·</span> Última organización: 27 oct 2026, 18:03</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-toast="Añadir carpeta — acción de demostración">+ Añadir carpeta</button>
+          <button class="btn" data-toast="Buscar duplicados — acción de demostración">Buscar duplicados</button>
+          <button class="btn" data-toast="Volver a escanear — acción de demostración">Volver a escanear</button>
+        </div>
+      </section>
+
+      <div class="section-kicker">Actividad acumulada</div>
+      <section class="metrics" aria-label="Estadísticas">
+        <div class="metric">
+          <div class="metric-label">Archivos organizados</div>
+          <div class="metric-value">24 <span class="metric-unit">archivos</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Espacio movido</div>
+          <div class="metric-value">576.0 <span class="metric-unit">KB</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Reglas y grupos activos</div>
+          <div class="metric-value">10</div>
+        </div>
+      </section>
+
+      <section class="ready">
+        <div class="ready-main">
+          <div class="ready-symbol" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4.2 4.2L19 6.5"/></svg>
+          </div>
+          <div>
+            <div class="ready-title">Preparado para revisar</div>
+            <div class="ready-copy">9 archivos detectados · destinos identificados en Imágenes, Capturas, Documentos, Facturas e Instaladores.</div>
+          </div>
+        </div>
+        <button class="btn" data-toast="Vista previa — acción de demostración">Ver vista previa <span aria-hidden="true">→</span></button>
+      </section>
+
+      <div class="content-grid">
+        <section class="activity">
+          <div class="section-heading">
+            <h2>Actividad reciente</h2>
+            <button class="text-link" data-toast="Historial completo — acción de demostración">Ver historial completo →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="date-cell">Fecha</th><th class="count-cell">Archivos</th><th>Destinos</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="date-cell">27 oct 2026<br><span style="color:#888">18:03</span></td>
+                  <td class="count-cell">24 archivos</td>
+                  <td class="destination-cell">Imágenes, Comprimidos, Documentos, Audio, Capturas, Facturas, Instaladores y Vídeo</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-foot"><button class="text-link" data-toast="Se abriría el historial de operaciones">Abrir historial</button></div>
+          </div>
+        </section>
+
+        <aside class="side-summary">
+          <section class="summary-block">
+            <div class="section-heading"><h2>Espacio activo</h2></div>
+            <div class="folder-line">
+              <div>
+                <div class="folder-name">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b6b6" stroke-width="1.5"><path d="M3.5 6.5h6l2 2h9v9h-17z"/></svg>
+                  Descargas
+                </div>
+                <div class="folder-path">Carpeta supervisada</div>
+              </div>
+              <span class="folder-status"><span class="dot" style="width:6px;height:6px;margin-right:5px"></span>Activa</span>
+            </div>
+          </section>
+          <section class="summary-block">
+            <div class="section-heading"><h2>Configuración</h2></div>
+            <div class="summary-row">
+              <div class="summary-name">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+                <span class="summary-label">Reglas y grupos</span>
+              </div>
+              <span class="summary-value">10 activos</span>
+            </div>
+            <div class="summary-row">
+              <div class="summary-name">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16v13H4zM8 7V4h8v3"/></svg>
+                <span class="summary-label">Carpetas incluidas</span>
+              </div>
+              <span class="summary-value">1</span>
+            </div>
+            <div class="summary-note">Las operaciones se pueden revisar antes de aplicarse.</div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="status-item"><span class="status-dot"></span>Vigilancia apagada</div>
+    <div class="status-item">1 carpeta activa</div>
+    <div class="shortcut">Ctrl+Z deshace <span style="color:#555;padding:0 5px">·</span> Ctrl+O abre una carpeta <span style="color:#555;padding:0 5px">·</span> F5 vuelve a escanear</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+  }
+  document.querySelectorAll('[data-toast]').forEach(button => {
+    button.addEventListener('click', () => showToast(button.dataset.toast));
+  });
+  document.querySelectorAll('.nav-item').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        item.removeAttribute('aria-current');
+      });
+      button.classList.add('active');
+      button.setAttribute('aria-current', 'page');
+      showToast(button.dataset.toast || (button.dataset.view + ' — vista conceptual'));
+    });
+  });
+</script>
+</body>
+</html>
