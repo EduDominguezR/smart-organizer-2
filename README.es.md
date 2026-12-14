@@ -229,9 +229,9 @@ la papelera**.
 
 La primera tabla es histórica (versión anterior de 6.545.920 bytes) y se conserva
 para comparar. La tabla siguiente sí mide la versión actual: se tomó el
-14/12/2026 sobre el ejecutable de 7.091.200 bytes compilado tras la evolución
-visual (piloto y expansión). El detalle por segundo está en
-[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md).
+14/12/2026 sobre el ejecutable de 7.085.056 bytes compilado tras el
+refinamiento v3. El detalle por segundo está en
+[`docs/rendimiento/rendimiento-v3-final.md`](docs/rendimiento/rendimiento-v3-final.md).
 
 Medido en Windows 11, 1920x1080 al 125 %, en `DESKTOP-9U3MDFQ`. La CPU es el
 porcentaje medio de un núcleo lógico; la memoria es el conjunto de trabajo. Cada
@@ -246,15 +246,15 @@ terminar el arranque y el primer repintado.
 | GUI en bandeja + vigilante | 0,52 % | 106,5 MB | 0,02 % | 108,8 MB |
 | Vigilante solo (`--watch`) | 0,35 % | 10,4 MB | 0,00 % | 10,6 MB |
 
-Mediciones de la versión actual (RC, 14/12/2026;
-[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md)):
+Mediciones de la versión actual (v3 final, 14/12/2026;
+[`docs/rendimiento/rendimiento-v3-final.md`](docs/rendimiento/rendimiento-v3-final.md)):
 
 | Estado | CPU % | Memoria MB | Equipo | Versión de Windows | Fecha |
 | --- | ---: | ---: | --- | --- | --- |
-| GUI visible, en reposo | 0,25 % | 96,2 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| GUI minimizada | 0,00 % | 96,4 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| GUI en bandeja + vigilante | 0,00 % | 109,3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| Vigilante solo (`--watch`) | 0,13 % | 11,1 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI visible, en reposo | 0,00 % | 96,3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI minimizada | 0,02 % | 96,3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI en bandeja + vigilante | 0,05 % | 109,0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| Vigilante solo (`--watch`) | 0,00 % | 11,0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
 
 En la sesión 2 la misma pantalla promedió 0,00 % visible; la diferencia de
 centésimas está dentro del ruido de una muestra por segundo. La versión final

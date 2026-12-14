@@ -222,9 +222,9 @@ review each group, choose the copy to keep, then **Send to Recycle Bin**.
 
 The first table is historical (the previous 6,545,920-byte build) and is kept
 for comparison. The next table does measure the current build: it was taken on
-2026-12-14 with the 7,091,200-byte executable compiled after the visual
-evolution (pilot and expansion). The per-second detail is in
-[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md).
+2026-12-14 with the 7,085,056-byte executable compiled after the v3
+refinement. The per-second detail is in
+[`docs/rendimiento/rendimiento-v3-final.md`](docs/rendimiento/rendimiento-v3-final.md).
 
 Measured on Windows 11, 1920x1080 at 125% scaling, on `DESKTOP-9U3MDFQ`.
 CPU is the average percentage of one logical core; memory is the working set.
@@ -239,15 +239,15 @@ the first repaint finish.
 | GUI in tray + watcher | 0.52 % | 106.5 MB | 0.02 % | 108.8 MB |
 | Watcher only (`--watch`) | 0.35 % | 10.4 MB | 0.00 % | 10.6 MB |
 
-Measurements of the current build (RC, 2026-12-14;
-[`docs/rendimiento/rendimiento-rc.md`](docs/rendimiento/rendimiento-rc.md)):
+Measurements of the current build (v3 final, 2026-12-14;
+[`docs/rendimiento/rendimiento-v3-final.md`](docs/rendimiento/rendimiento-v3-final.md)):
 
 | State | CPU % | Memory MB | Computer | Windows version | Date |
 | --- | ---: | ---: | --- | --- | --- |
-| GUI visible, idle | 0.25 % | 96.2 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| GUI minimized | 0.00 % | 96.4 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| GUI in tray + watcher | 0.00 % | 109.3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
-| Watcher only (`--watch`) | 0.13 % | 11.1 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI visible, idle | 0.00 % | 96.3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI minimized | 0.02 % | 96.3 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| GUI in tray + watcher | 0.05 % | 109.0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
+| Watcher only (`--watch`) | 0.00 % | 11.0 MB | DESKTOP-9U3MDFQ | Windows 11 | 2026-12-14 |
 
 Session 2 averaged 0.00 % for the visible GUI; the difference of hundredths
 is within the noise of a one-sample-per-second measurement. The previous

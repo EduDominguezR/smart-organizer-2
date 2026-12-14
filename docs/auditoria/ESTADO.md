@@ -243,6 +243,28 @@ completa (y ajustada de espacio) en el siguiente arranque.
   pruebas adicionales (no RC: `dist/` sin regenerar y matriz manual
   pendiente).
 
+## Autocomprobación — Refinamiento v3 (2026-12-14)
+
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios.
+- Visual: barra superior sin marca repetida, jerarquía contextual verificada
+  por captura (antes/después en `docs/auditoria/visual-final/`), secciones
+  abiertas en Inicio. Sin elementos prohibidos ni cambios de tokens salvo el
+  registro en `DESIGN.md`.
+- Memoria: canal del vigilante acotado (64) con `try_send`; Historial e
+  Inicio ya no clonan colecciones por frame. Privada medida antes→después:
+  GUI 45,2→45,0 MB, vigilante 2,2→2,2 MB; sin crecimiento acumulativo.
+- Seguridad: `settle`, destino único, copia verificada y instancia única
+  intactos (70 pruebas, incluida recuperación del diario).
+- `dist/` auditado: 5 archivos, sin artefactos de prueba. `build-release.ps1`
+  sale 101 (`link.exe`) sin tocarlo; después se copiaron los binarios gnu
+  verificados de esta ejecución por orden del usuario y se regeneraron las
+  sumas (verificadas las cuatro).
+- RAM libre: 6.399 MB al entrar en v6 → 4.464 MB al entrar en v3 (sistema
+  cargado) → medida al cerrar en la tabla de la ejecución. Sin procesos
+  propios vivos (verificado por ruta).
+- Evaluación v3: listo para pruebas adicionales. Pendiente: publicación msvc
+  firmada y matriz manual completa.
+
 ## Siguiente tarea exacta
 
 Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
@@ -250,7 +272,6 @@ Etapa 3 de mejoras v6 — Decisiones de producto y mantenibilidad:
 equivalencia demostrada. Cierre anterior: publicación pendiente documentada
 y matriz manual en `PENDIENTE`.
 
-Ejecución v6 cerrada. Siguiente paso humano: instalar Build Tools y seguir
-`docs/RELEASE-PENDIENTE.md` para regenerar `dist/`; después ejecutar
-`docs/prueba-manual-matriz.md` y resolver las decisiones a–e de
-`DECISIONES-PENDIENTES.md`.
+Ejecución v3 cerrada (`docs/informe-v3.md`). Siguiente paso humano: ejecutar
+`docs/prueba-manual-matriz.md` y regenerar `dist/` con Build Tools
+(`docs/RELEASE-PENDIENTE.md`); decidir a–e en `DECISIONES-PENDIENTES.md`.

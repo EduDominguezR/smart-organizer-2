@@ -49,6 +49,14 @@ minimizada 0,00 %/96,4 MB, bandeja+vigilante 0,00 %/109,3 MB y vigilante solo
 plan 949 ms, duplicados 2.393 ms, diario 365 ms), así que no se optimizó nada
 más.
 
+El refinamiento v3 se midió antes y después el mismo día
+(`rendimiento-v3-antes.md` y `rendimiento-v3-final.md`, ahora con memoria
+privada): GUI visible 0,22 %→0,00 % de CPU y 45,2→45,0 MB de privada;
+minimizada 45,4→45,0 MB; bandeja+vigilante 48,0→47,8 MB; vigilante solo
+2,2 MB en ambos (11,0 MB de conjunto de trabajo). El banco de carga se
+repitió sin cambios (escaneo 818 ms, plan 998 ms, duplicados 2.362 ms,
+diario 361 ms; dentro del ruido del ±5 % entre pasadas).
+
 ## Antes y después
 
 El estado «antes» es la versión de referencia de 7.941.632 bytes. El estado

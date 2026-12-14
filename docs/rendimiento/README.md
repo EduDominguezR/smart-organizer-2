@@ -15,7 +15,9 @@ su etiqueta.
 | `rendimiento-sesion2-antes.md` (+ CSV) | Inicio de la sesión 2 técnica, antes de optimizar el escaneo | 7.084.544 B (gnu) |
 | `rendimiento-sesion2-despues.md` (+ CSV) | Tras canonizar carpetas una vez en el escaneo | 7.086.592 B (gnu) |
 | `rendimiento-rc.md` (+ CSV) | Candidato RC tras la evolución visual (piloto + expansión) | 7.091.200 B (gnu) |
-| `rendimiento-opt.md` (+ CSV) | **Vigente:** tras la limpieza de código de la Etapa 2 de optimización | 7.090.688 B (gnu) |
+| `rendimiento-opt.md` (+ CSV) | Tras la limpieza de código de la Etapa 2 de optimización | 7.090.688 B (gnu) |
+| `rendimiento-v3-antes.md` (+ CSV) | Antes del refinamiento v3 (con memoria privada) | 7.090.688 B (gnu) |
+| `rendimiento-v3-final.md` (+ CSV) | **Vigente:** tras el refinamiento visual v3 y la liberación acotada de memoria | 7.085.056 B (gnu) |
 
 Para medir una compilación nueva (deja `rendimiento-<etiqueta>.md` y su CSV
 en esta carpeta):

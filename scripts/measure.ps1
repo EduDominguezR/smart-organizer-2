@@ -104,12 +104,14 @@ function Sample([int[]]$ids, [string]$name, [int]$duration) {
         Start-Sleep -Seconds 1
         $cpu = 0.0
         $ws = 0.0
+        $priv = 0.0
         $alive = 0
         foreach ($id in $ids) {
             $p = Get-Process -Id $id -ErrorAction SilentlyContinue
             if ($p) {
                 $cpu += $p.CPU
                 $ws += $p.WorkingSet64
+                $priv += $p.PrivateMemorySize64
                 $alive += 1
             }
         }
@@ -119,6 +121,7 @@ function Sample([int[]]$ids, [string]$name, [int]$duration) {
             Segundo = $i + 1
             CpuPct = [Math]::Round([Math]::Max(0, $percent), 3)
             MemoriaMB = [Math]::Round($ws / 1MB, 2)
+            PrivadaMB = [Math]::Round($priv / 1MB, 2)
             Procesos = $alive
         }
     }
@@ -126,6 +129,8 @@ function Sample([int[]]$ids, [string]$name, [int]$duration) {
     $maxCpu = ($samples | Measure-Object CpuPct -Maximum).Maximum
     $avgMem = ($samples | Measure-Object MemoriaMB -Average).Average
     $maxMem = ($samples | Measure-Object MemoriaMB -Maximum).Maximum
+    $avgPriv = ($samples | Measure-Object PrivadaMB -Average).Average
+    $maxPriv = ($samples | Measure-Object PrivadaMB -Maximum).Maximum
     if (($samples | Measure-Object Procesos -Minimum).Minimum -lt 1) {
         throw "No quedaban procesos vivos durante '$name'. Se descarta la muestra."
     }
@@ -135,6 +140,8 @@ function Sample([int[]]$ids, [string]$name, [int]$duration) {
         CpuMaxima = [Math]::Round($maxCpu, 2)
         MemoriaMediaMB = [Math]::Round($avgMem, 1)
         MemoriaMaximaMB = [Math]::Round($maxMem, 1)
+        PrivadaMediaMB = [Math]::Round($avgPriv, 1)
+        PrivadaMaximaMB = [Math]::Round($maxPriv, 1)
         Muestras = $samples
     }
 }
@@ -233,12 +240,12 @@ $lines = @()
 $lines += "# Recursos medidos: $Label"
 $lines += ""
 $lines += "Windows, $env:COMPUTERNAME. Una muestra por segundo durante $Seconds s."
-$lines += "CPU en porcentaje de un nucleo; la memoria es el conjunto de trabajo."
+$lines += "CPU en porcentaje de un nucleo; la memoria es el conjunto de trabajo y la privada."
 $lines += ""
-$lines += "| Estado | CPU media | CPU maxima | Memoria media | Memoria maxima |"
-$lines += "| --- | ---: | ---: | ---: | ---: |"
+$lines += "| Estado | CPU media | CPU maxima | Memoria media | Memoria maxima | Privada media | Privada maxima |"
+$lines += "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
 foreach ($row in $rows) {
-    $lines += "| $($row.Estado) | $($row.CpuMedia) % | $($row.CpuMaxima) % | $($row.MemoriaMediaMB) MB | $($row.MemoriaMaximaMB) MB |"
+    $lines += "| $($row.Estado) | $($row.CpuMedia) % | $($row.CpuMaxima) % | $($row.MemoriaMediaMB) MB | $($row.MemoriaMaximaMB) MB | $($row.PrivadaMediaMB) MB | $($row.PrivadaMaximaMB) MB |"
 }
 $lines += ""
 $lines += "Ejecutable: ``$([io.path]::GetFileName($source))``, $((Get-Item $source).Length) bytes."
@@ -247,5 +254,5 @@ $lines += "Datos por segundo en ``$([io.path]::GetFileNameWithoutExtension($Out)
 [System.IO.File]::WriteAllLines($Out, $lines, [System.Text.UTF8Encoding]::new($false))
 $raw | Export-Csv (Join-Path (Split-Path -Parent $Out) "$([io.path]::GetFileNameWithoutExtension($Out))-muestras.csv") -NoTypeInformation -Encoding UTF8
 
-$rows | Format-Table Estado, CpuMedia, CpuMaxima, MemoriaMediaMB, MemoriaMaximaMB -AutoSize
+$rows | Format-Table Estado, CpuMedia, CpuMaxima, MemoriaMediaMB, MemoriaMaximaMB, PrivadaMediaMB, PrivadaMaximaMB -AutoSize
 Write-Host "Guardado en $Out"
