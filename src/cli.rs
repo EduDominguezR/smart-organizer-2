@@ -151,21 +151,26 @@ fn inner(lang: Lang) -> Result<ExitCode, Error> {
 }
 
 fn print_undo(lang: Lang, report: &crate::journal::UndoReport) {
-    if report.restored == 0 && report.skipped == 0 {
+    if report.restored == 0 && report.skipped == 0 && report.review == 0 {
         println!("{}", i18n::t(lang, i18n::Key::NothingToUndo));
         return;
     }
 
-    if report.skipped == 0 {
+    if report.skipped == 0 && report.review == 0 {
         println!("{}", i18n::undo_done(lang, report.restored));
         return;
     }
 
-    println!(
-        "{}",
-        i18n::undo_partial(lang, report.restored, report.skipped)
-    );
-    for path in &report.skipped_paths {
+    if report.restored > 0 || report.skipped > 0 {
+        println!(
+            "{}",
+            i18n::undo_partial(lang, report.restored, report.skipped)
+        );
+    }
+    if report.review > 0 {
+        println!("{}", i18n::undo_review(lang, report.review));
+    }
+    for path in report.review_paths.iter().chain(&report.skipped_paths) {
         eprintln!("{}", path.display());
     }
 }

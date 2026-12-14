@@ -2654,6 +2654,17 @@ pub fn undo_partial(lang: Lang, files: usize, skipped: usize) -> String {
     }
 }
 
+pub fn undo_review(lang: Lang, files: usize) -> String {
+    match lang {
+        Lang::Es => format!(
+            "{files} elementos de la papelera no se restauraron porque hay más de un archivo reciclado con el mismo nombre en esa carpeta. Ábrelos desde la papelera y decide cuál recuperar; no se adivina."
+        ),
+        Lang::En => format!(
+            "{files} trash items were not restored because more than one recycled file shares that name in that folder. Open them from the Recycle Bin and decide which to recover; nothing is guessed."
+        ),
+    }
+}
+
 pub fn export_done(lang: Lang, path: &Path) -> String {
     let path = path.display();
     match lang {

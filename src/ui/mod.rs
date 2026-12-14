@@ -68,15 +68,30 @@ pub enum SettingsSection {
 pub struct Notice {
     pub text: String,
     pub error: bool,
+    /// Detalle largo (rutas afectadas) que se muestra al pasar el puntero.
+    pub detail: Option<String>,
 }
 
 impl Notice {
     pub fn info(text: String) -> Self {
-        Self { text, error: false }
+        Self {
+            text,
+            error: false,
+            detail: None,
+        }
     }
 
     pub fn error(text: String) -> Self {
-        Self { text, error: true }
+        Self {
+            text,
+            error: true,
+            detail: None,
+        }
+    }
+
+    pub fn with_detail(mut self, detail: Option<String>) -> Self {
+        self.detail = detail;
+        self
     }
 }
 
@@ -1146,15 +1161,41 @@ impl App {
                     self.organizing = false;
                     match result {
                         Ok(report) => {
-                            let text = if report.restored == 0 && report.skipped == 0 {
+                            let mut text = if report.restored == 0
+                                && report.skipped == 0
+                                && report.review == 0
+                            {
                                 i18n::t(self.lang, Key::UndoNothing).to_string()
+                            } else if report.restored == 0 && report.skipped == 0 {
+                                // Solo hay reciclados en revision: el aviso lo
+                                // pone la frase de revision, sin cifras vacias.
+                                String::new()
                             } else if report.skipped == 0 {
                                 i18n::undo_done(self.lang, report.restored)
                             } else {
                                 i18n::undo_partial(self.lang, report.restored, report.skipped)
                             };
+                            // Los reciclados ambiguos no se restauran solos y
+                            // no se esconden: se avisa y se listan sus rutas.
+                            let mut detail: Vec<String> = Vec::new();
+                            if report.review > 0 {
+                                if !text.is_empty() {
+                                    text.push(' ');
+                                }
+                                text.push_str(&i18n::undo_review(self.lang, report.review));
+                            }
+                            for path in report.review_paths.iter().chain(&report.skipped_paths) {
+                                detail.push(path.display().to_string());
+                            }
+                            let detail = if detail.is_empty() {
+                                None
+                            } else {
+                                Some(detail.join("\n"))
+                            };
                             if !self.settings.silent {
-                                self.notice = Some(Notice::info(text));
+                                let mut notice = Notice::info(text).with_detail(detail);
+                                notice.error = report.review > 0;
+                                self.notice = Some(notice);
                             }
                             self.scan();
                             self.refresh_history();
@@ -1957,6 +1998,7 @@ impl App {
             palette.success
         };
         let text = notice.text.clone();
+        let detail = notice.detail.clone();
 
         egui::Frame::NONE
             .fill(palette.tint(color))
@@ -1965,7 +2007,10 @@ impl App {
             .inner_margin(Margin::symmetric(14, 10))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new(text).size(13.0).color(palette.text));
+                    let label = ui.label(RichText::new(text).size(13.0).color(palette.text));
+                    if let Some(detail) = detail {
+                        label.on_hover_text(detail);
+                    }
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if ui
                             .add(

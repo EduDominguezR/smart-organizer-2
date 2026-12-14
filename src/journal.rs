@@ -85,6 +85,11 @@ pub struct UndoReport {
     pub restored: usize,
     pub skipped: usize,
     pub skipped_paths: Vec<PathBuf>,
+    /// Reciclados que no se pueden devolver sin adivinar: el nombre coincide
+    /// con mas de un item de la papelera. La interfaz los muestra como
+    /// revision manual; no se ocultan.
+    pub review: usize,
+    pub review_paths: Vec<PathBuf>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -340,6 +345,9 @@ impl Journal {
         if !trashed.is_empty() {
             #[cfg(any(target_os = "windows", all(unix, not(target_os = "macos"))))]
             {
+                // Rutas recicladas cuyo nombre base coincide con mas de un
+                // item de la papelera. No se adivina cual es: revision manual.
+                let mut ambiguous: HashSet<PathBuf> = HashSet::new();
                 match trash::os_limited::list() {
                     Ok(items) => {
                         // En Windows la lista de la papelera pierde la
@@ -380,10 +388,15 @@ impl Journal {
                                 let mut item = pool.remove(matches[0]);
                                 item.name = name.into();
                                 found.push(item);
+                            } else if matches.len() > 1 {
+                                ambiguous.insert(path.clone());
                             }
                         }
                         for path in &trashed {
-                            if !found.iter().any(|item| item.original_path() == *path) {
+                            if ambiguous.contains(path) {
+                                report.review += 1;
+                                report.review_paths.push(path.clone());
+                            } else if !found.iter().any(|item| item.original_path() == *path) {
                                 report.skipped += 1;
                                 report.skipped_paths.push(path.clone());
                             }
@@ -622,6 +635,10 @@ fn settle(record: &Record) -> (State, Option<String>) {
                 // entrada pendiente es la ruta planeada, no necesariamente la
                 // final (nombre unico), asi que un tamano distinto significa
                 // «no sabemos que paso»: revision, sin tocar nada.
+                // Riesgo residual conocido: sin el origen no hay hash con el
+                // que comparar, asi que un archivo ajeno del mismo tamano se
+                // da por terminado. Se acepta para no marcar como revision
+                // todos los movimientos normales, que conservan el tamano.
                 (false, true) => {
                     let size_matches = record.size == 0
                         || matches!(fs::metadata(to), Ok(meta) if meta.len() == record.size);
@@ -893,6 +910,76 @@ mod tests {
 
         // El archivo ocupado sigue en la papelera: fuera del equipo de
         // pruebas, sin vaciar la papelera de la persona.
+        if let Ok(items) = trash::os_limited::list() {
+            let ours: Vec<_> = items
+                .into_iter()
+                .filter(|item| item.original_parent == *dir.path())
+                .collect();
+            let _ = trash::os_limited::purge_all(ours);
+        }
+    }
+
+    #[test]
+    fn same_size_foreign_destination_is_accepted_as_completed() {
+        // Riesgo residual documentado: sin el origen no hay contenido que
+        // comparar, y el diario (formato v1) no guarda hash. Un destino ajeno
+        // con el mismo tamano se interpreta como el movimiento terminado.
+        // Se fija el comportamiento para que un cambio futuro sea consciente.
+        let dir = tempfile::tempdir().expect("tempdir");
+        let from = dir.path().join("origen.txt");
+        let to = dir.path().join("destino.txt");
+        fs::write(&to, b"ajeno!").expect("destino ajeno");
+        let path = pending_journal(dir.path(), &from, &to, 6);
+
+        let journal = Journal::open(path).expect("reopen");
+        let record = journal.all().last().expect("record");
+        assert_eq!(record.state, State::Done);
+        assert!(to.exists());
+        assert_eq!(fs::read(&to).expect("intacto"), b"ajeno!");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn ambiguous_trash_names_are_reported_for_manual_review() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let first = dir.path().join("dos.txt");
+        let second = dir.path().join("dos.md");
+        fs::write(&first, b"texto").expect("uno");
+        fs::write(&second, b"markdown").expect("dos");
+        crate::mover::send_to_trash(&first).expect("papelera uno");
+        crate::mover::send_to_trash(&second).expect("papelera dos");
+
+        let path = dir.path().join("journal.jsonl");
+        let mut journal = Journal::open(path.clone()).expect("open");
+        let entries = vec![
+            NewEntry {
+                from: first.clone(),
+                to: None,
+                size: 5,
+                op: Op::Trash,
+                category: "Duplicados".to_string(),
+            },
+            NewEntry {
+                from: second.clone(),
+                to: None,
+                size: 8,
+                op: Op::Trash,
+                category: "Duplicados".to_string(),
+            },
+        ];
+        journal.begin("lote-ambiguo", &entries).expect("begin");
+        journal
+            .mark("lote-ambiguo", &entries, State::Done)
+            .expect("mark");
+
+        let report = journal.undo("lote-ambiguo").expect("undo");
+
+        assert_eq!(report.restored, 0);
+        assert_eq!(report.skipped, 0);
+        assert_eq!(report.review, 2, "deben quedar en revision, no ocultos");
+        assert_eq!(report.review_paths.len(), 2);
+        assert!(!first.exists() && !second.exists(), "no se adivina");
+
         if let Ok(items) = trash::os_limited::list() {
             let ours: Vec<_> = items
                 .into_iter()
