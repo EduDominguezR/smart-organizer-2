@@ -182,6 +182,19 @@ completa (y ajustada de espacio) en el siguiente arranque.
 - Binario release: 7.090.688 bytes (−512 frente a RC por el código muerto).
 - Espacio libre al cerrar: >7 GB (sin limpieza de fase).
 
+## Autocomprobación — Optimización Etapa 4 (2026-12-14)
+
+- Sin cambios de código en esta etapa: los candidatos de riesgo medio/alto
+  (`journal::undo` 228 líneas, `reglas::groups` 346, `duplicados::show` 222,
+  reusar hash parcial en `duplicates.rs`) quedan **diferidos** con propuesta
+  en `docs/informe-optimizacion.md` §H. Motivo común: tocarlos sin beneficio
+  medible para el usuario arriesga regresiones en rutas críticas o sin
+  red de pruebas de UI; las pruebas existentes de `journal` cubren el
+  comportamiento pero no justifican por sí solas el refactor.
+- 70 pruebas pasan; `fmt --check` y `clippy -D warnings` limpios (sin cambios
+  desde la Etapa 3).
+- Espacio libre al cerrar: >7 GB; limpieza SALIDA al terminar el informe.
+
 ## Siguiente tarea exacta
 
 ## Siguiente tarea exacta
